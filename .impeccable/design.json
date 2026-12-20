@@ -19,6 +19,18 @@
           "#faf8f3"
         ]
       },
+      "plate": {
+        "role": "neutral",
+        "displayName": "White Plate",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#f2efe6",
+          "#f7f5ef",
+          "#faf8f3",
+          "#fcfbf8",
+          "#ffffff"
+        ]
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Navy Ink",
@@ -165,7 +177,7 @@
       "refersTo": "button-secondary",
       "description": "Hairline control. Atrás, Editar datos, Volver al resumen.",
       "html": "<button class=\"ds-btn-secondary\" type=\"button\">Atrás</button>",
-      "css": ".ds-btn-secondary { background: #f2efe6; color: #182038; border: 1px solid rgba(24, 32, 56, 0.1); border-radius: 0.75rem; padding: 8px 16px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: border-color 200ms; } .ds-btn-secondary:hover { border-color: #d4b924; } .ds-btn-secondary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { background: #f2efe6; color: #182038; border: 1px solid rgba(24, 32, 56, 0.1); border-radius: 0.75rem; padding: 8px 16px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: border-color 200ms; } .ds-btn-secondary:hover { border-color: rgba(24, 32, 56, 0.2); } .ds-btn-secondary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
     },
     {
       "name": "Underline Field",
@@ -179,9 +191,9 @@
       "name": "Featured Calculation Plate",
       "kind": "card",
       "refersTo": "plate",
-      "description": "Pitagórico well. Gold hairline, 24px radius, Bebas Disponible.",
+      "description": "Pitagórico well. White plate, gold hairline, 24px radius, Bebas Disponible.",
       "html": "<button class=\"ds-plate\" type=\"button\"><p class=\"ds-plate-kicker\">Disponible</p><h3 class=\"ds-plate-title\">Cálculo Pitagórico</h3><p class=\"ds-plate-body\">Numerología pitagórica basada en el nombre</p></button>",
-      "css": ".ds-plate { display: block; width: 100%; text-align: left; background: #f2efe6; color: #182038; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; padding: 32px; cursor: pointer; transition: border-color 200ms; } .ds-plate:hover { border-color: #d4b924; } .ds-plate:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-plate-kicker { margin: 0 0 12px; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; } .ds-plate-title { margin: 0 0 8px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 600; } .ds-plate-body { margin: 0; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; color: rgba(24, 32, 56, 0.7); }"
+      "css": ".ds-plate { display: block; width: 100%; text-align: left; background: #ffffff; color: #182038; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; padding: 32px; cursor: pointer; transition: border-color 200ms; } .ds-plate:hover { border-color: rgba(212, 185, 36, 0.4); } .ds-plate:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-plate-kicker { margin: 0 0 12px; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; } .ds-plate-title { margin: 0 0 8px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 600; } .ds-plate-body { margin: 0; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; color: rgba(24, 32, 56, 0.7); }"
     },
     {
       "name": "Sticky Intake Footer",
@@ -189,15 +201,15 @@
       "refersTo": "footer-sticky",
       "description": "Paper bar with Bebas n / 5 and named Atrás / Continuar.",
       "html": "<footer class=\"ds-footer\"><p class=\"ds-progress\">3 / 5</p><div class=\"ds-footer-actions\"><button class=\"ds-btn-secondary\" type=\"button\">Atrás</button><button class=\"ds-btn-primary\" type=\"button\">Continuar</button></div></footer>",
-      "css": ".ds-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f2efe6; border-top: 1px solid rgba(212, 185, 36, 0.2); padding: 12px 24px; } .ds-progress { margin: 0; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: #182038; } .ds-footer-actions { display: flex; align-items: center; gap: 12px; } .ds-btn-primary { background: #d4b924; color: #182038; border: 0; border-radius: 999px; padding: 8px 32px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; } .ds-btn-primary:hover { background: #b08010; } .ds-btn-primary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-btn-secondary { background: #f2efe6; color: #182038; border: 1px solid rgba(24, 32, 56, 0.1); border-radius: 0.75rem; padding: 8px 16px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; } .ds-btn-secondary:hover { border-color: #d4b924; } .ds-btn-secondary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
+      "css": ".ds-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f2efe6; border-top: 1px solid rgba(212, 185, 36, 0.2); padding: 12px 24px; } .ds-progress { margin: 0; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: #182038; } .ds-footer-actions { display: flex; align-items: center; gap: 12px; } .ds-btn-primary { background: #d4b924; color: #182038; border: 0; border-radius: 999px; padding: 8px 32px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; } .ds-btn-primary:hover { background: #b08010; } .ds-btn-primary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-btn-secondary { background: #f2efe6; color: #182038; border: 1px solid rgba(24, 32, 56, 0.1); border-radius: 0.75rem; padding: 8px 16px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; } .ds-btn-secondary:hover { border-color: rgba(24, 32, 56, 0.2); } .ds-btn-secondary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
     },
     {
       "name": "Results Accordion Plate",
       "kind": "custom",
       "refersTo": "plate",
-      "description": "S1/S2 result well. Paper, 24px radius, gold hairline, ink title.",
+      "description": "S1/S2 result well. White plate, 24px radius, gold hairline, ink title.",
       "html": "<div class=\"ds-accordion\"><button class=\"ds-accordion-head\" type=\"button\"><span>Homólogo letra-número</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#182038\" stroke-opacity=\"0.5\" stroke-width=\"2\"><path d=\"M6 9l6 6 6-6\"/></svg></button><div class=\"ds-accordion-body\"><p class=\"ds-name\">JULIO ERNESTO ARIAS BECERRA</p></div></div>",
-      "css": ".ds-accordion { overflow: hidden; background: #f2efe6; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; } .ds-accordion-head { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 16px 20px; background: transparent; border: 0; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #182038; cursor: pointer; } .ds-accordion-head:hover { background: rgba(212, 185, 36, 0.05); } .ds-accordion-head:focus-visible { outline: 2px solid #d4b924; outline-offset: -2px; } .ds-accordion-body { border-top: 1px solid rgba(212, 185, 36, 0.2); padding: 4px 20px 20px; } .ds-name { margin: 16px 0 0; padding: 16px 24px; text-align: center; background: rgba(212, 185, 36, 0.05); border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0.04em; color: #182038; }"
+      "css": ".ds-accordion { overflow: hidden; background: #ffffff; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; } .ds-accordion-head { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 16px 20px; background: transparent; border: 0; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #182038; cursor: pointer; } .ds-accordion-head:hover { background: rgba(24, 32, 56, 0.05); } .ds-accordion-head:focus-visible { outline: 2px solid #d4b924; outline-offset: -2px; } .ds-accordion-body { border-top: 1px solid rgba(212, 185, 36, 0.2); padding: 4px 20px 20px; } .ds-name { margin: 16px 0 0; padding: 16px 24px; text-align: center; background: #ffffff; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0.04em; color: #182038; }"
     },
     {
       "name": "JWT Deny",
@@ -210,9 +222,9 @@
   ],
   "narrative": {
     "northStar": "The Quiet Paper Instrument",
-    "overview": "HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: cream paper page, navy ink questions, gold used as metal (capsule fill, 1px hairline, focus). It is an Operate surface. The parent portal already carries the color lockup; this app does not.\n\nIdentity lives in layout, radius, type scale, and density — not in a dark shell, not in a 135° wash, not in a second house mark. html, body, and #root fill the iframe height (height: 100%, min-height: 0). Direct visits stay a paper blank. Spanish UI copy.",
+    "overview": "HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: cream paper page, white plates, navy ink questions, gold used as metal (primary Continuar, 1px hairline, focus). Progress n / 5 is ink, not gold. It is an Operate surface. The parent portal already carries the color lockup; this app does not.\n\nIdentity lives in layout, radius, type scale, and density — not in a dark shell, not in a 135° wash, not in a second house mark. html, body, and #root fill the iframe height (height: 100%, min-height: 0). Direct visits stay a paper blank. Spanish UI copy.",
     "keyCharacteristics": [
-      "Paper ground, ink type, gold as metal only",
+      "Paper ground, white plates, ink type; gold only on primary Continuar, 1px hairlines, and focus",
       "Source Sans 3 questions at UI size (20px, 24px from md); Bebas for short strings (n / 5, S1/S2 kickers, Disponible)",
       "Sticky named Atrás / Continuar; progress {currentStep + 1} / {steps.length} in Bebas ink",
       "No HIOXX logo, no portal lockup inside the iframe",
@@ -238,7 +250,7 @@
       },
       {
         "name": "The Paper-on-Paper Rule",
-        "body": "Nested surfaces stay paper. No bg-white/60 backdrop-blur, no 135° white–gold–blue wash.",
+        "body": "The page is paper. Nested surfaces are solid white plates, not gold wash and not bg-white/60 backdrop-blur. No 135° white–gold–blue wash.",
         "section": "elevation"
       }
     ],
@@ -260,7 +272,7 @@
       "Don't use min-h-screen / 100vh, rounded-md SaaS cards, or glass stacks.",
       "Don't strip josé maría into JOS MARA.",
       "Don't preview a fake S1 grid or a real person’s numbers as marketing inside this tool’s type list.",
-      "Don't write gold at 16px on cream."
+      "Don't write gold at 16px on cream, wash plates with gold/5–20, or set progress n / 5 in gold."
     ]
   }
 }

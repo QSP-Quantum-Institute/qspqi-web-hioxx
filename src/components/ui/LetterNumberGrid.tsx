@@ -12,7 +12,7 @@ interface LetterNumberGridProps {
 export function LetterNumberGrid({
   words,
   fullName,
-  bgSoftClass = "bg-gold/5",
+  bgSoftClass = "bg-plate",
   borderClass = "border-gold/20",
   textAccentClass = "text-ink",
 }: LetterNumberGridProps) {
@@ -47,12 +47,7 @@ export function LetterNumberGrid({
                     </div>
                   ))}
                 </div>
-                <div
-                  className={cn(
-                    "flex gap-2 rounded-control px-3 py-2 md:gap-3",
-                    bgSoftClass
-                  )}
-                >
+                <div className="flex gap-2 rounded-control bg-paper px-3 py-2 md:gap-3">
                   {cells.map((cell, idx) => (
                     <div
                       key={`${word}-value-${idx}`}

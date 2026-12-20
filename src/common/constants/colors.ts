@@ -1,7 +1,8 @@
 /**
  * Paleta QSP Quantum Institute, muestreada del lockup color
  * (`src/assets/logos/qsp-color.png`). Duplicada a propósito respecto al portal.
- * Roles: paper = page ground, ink = type, gold = metal. dark is not a page fill.
+ * Roles: paper = page ground, plate = nested reading surface (white / lighter cream),
+ * ink = type, gold = metal (primary CTA, 1px hairline, focus). dark is not a page fill.
  */
 export const COLORS = {
   dark: {
@@ -40,6 +41,9 @@ export const COLORS = {
   },
   paper: {
     DEFAULT: "#f2efe6",
+  },
+  plate: {
+    DEFAULT: "#ffffff",
   },
 } as const;
 

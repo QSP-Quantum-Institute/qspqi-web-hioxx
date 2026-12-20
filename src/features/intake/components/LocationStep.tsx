@@ -142,7 +142,7 @@ export function LocationStep() {
             <motion.p
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-4 text-sm text-gold text-center"
+              className="mt-4 text-sm text-ink text-center"
             >
               {geocodingError}
             </motion.p>
@@ -153,7 +153,7 @@ export function LocationStep() {
           {isLocationComplete ? (
             <ErrorBoundary
               fallback={
-                <div className="flex h-60 w-full items-center justify-center overflow-hidden rounded-plate border border-gold/20 bg-paper">
+                <div className="flex h-60 w-full items-center justify-center overflow-hidden rounded-plate border border-gold/20 bg-plate">
                   <p className="px-4 text-center text-ink/50">
                     No se pudo cargar el mapa. Por favor, intenta seleccionar la
                     ubicación nuevamente.
@@ -182,7 +182,7 @@ export function LocationStep() {
               )}
             </ErrorBoundary>
           ) : (
-            <div className="flex h-60 w-full items-center justify-center overflow-hidden rounded-plate border border-gold/20 bg-paper">
+            <div className="flex h-60 w-full items-center justify-center overflow-hidden rounded-plate border border-gold/20 bg-plate">
               <p className="px-4 text-center text-ink/50">
                 Selecciona país, estado y ciudad para ver el mapa
               </p>

@@ -87,7 +87,7 @@ Verificación manual:
 ## UI
 
 - Acordeón S1 / S2
-- Tema color: `gold` (ver `docs/DESIGN.md`)
+- Tema: ink type, white plates, gold 1px hairline (ver `docs/DESIGN.md`)
 - Contenedor: `max-w-5xl`
 
 ## Notas para implementación

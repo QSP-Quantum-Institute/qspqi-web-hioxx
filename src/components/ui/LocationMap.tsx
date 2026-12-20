@@ -107,7 +107,7 @@ export function LocationMap({
   const displayZoom = hasCoordinates ? DETAIL_ZOOM : WORLD_ZOOM;
 
   return (
-    <div className="h-60 w-full overflow-hidden rounded-plate border border-gold/20 bg-paper">
+    <div className="h-60 w-full overflow-hidden rounded-plate border border-gold/20 bg-plate">
       <MapContainer
         center={displayCenter}
         zoom={displayZoom}

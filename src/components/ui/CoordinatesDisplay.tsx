@@ -14,7 +14,7 @@ export function CoordinatesDisplay({
   }
 
   return (
-    <div className="mt-2 space-y-2 rounded-control border border-gold/20 bg-paper p-3">
+    <div className="mt-2 space-y-2 rounded-control border border-gold/20 bg-plate p-3">
       <div className="space-y-1">
         <p className="text-xs text-ink/50">Latitud</p>
         <div className="flex flex-col space-y-1">

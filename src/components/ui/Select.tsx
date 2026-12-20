@@ -91,7 +91,7 @@ export function Select({
           "cursor-pointer",
           error
             ? "border-red/50 text-ink"
-            : "border-ink/10 text-ink focus:border-gold hover:border-gold/40",
+            : "border-ink/10 text-ink focus:border-gold hover:border-ink/20",
           className
         )}
       >
@@ -120,7 +120,7 @@ export function Select({
               "right-0",
               "mt-2",
               "overflow-hidden",
-              "bg-paper",
+              "bg-plate",
               "rounded-control",
               "border border-gold/20",
               "z-50",
@@ -177,14 +177,14 @@ export function Select({
                           "cursor-pointer",
                           "outline-none",
                           "transition-colors",
-                          "hover:bg-gold/10",
-                          "focus:bg-gold/10",
-                          isSelected && "bg-gold/20 text-ink"
+                          "hover:bg-ink/5",
+                          "focus:bg-ink/5",
+                          isSelected && "bg-ink/8 text-ink"
                         )}
                       >
                         {option.label}
                         {isSelected && (
-                          <Check className="absolute right-2 h-5 w-5 text-gold" />
+                          <Check className="absolute right-2 h-5 w-5 text-ink" />
                         )}
                       </button>
                     );

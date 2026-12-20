@@ -3,6 +3,7 @@ name: HIOXX
 description: Quiet paper instrument for QSP Quantum Institute calculations inside the portal iframe
 colors:
   paper: "#f2efe6"
+  plate: "#ffffff"
   ink: "#182038"
   gold: "#d4b924"
   gold-bronze: "#b08010"
@@ -79,7 +80,7 @@ components:
     padding: "12px 0"
     typography: "{typography.title}"
   plate:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.plate}"
     textColor: "{colors.ink}"
     rounded: "{rounded.plate}"
     padding: "32px"
@@ -99,13 +100,13 @@ components:
 
 **Creative North Star: "The Quiet Paper Instrument"**
 
-HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: cream paper page, navy ink questions, gold used as metal (capsule fill, 1px hairline, focus). It is an Operate surface. The parent portal already carries the color lockup; this app does not.
+HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: cream paper page, white plates, navy ink questions, gold used as metal (primary **Continuar**, 1px hairline, focus). Progress `n / 5` is ink, not gold. It is an Operate surface. The parent portal already carries the color lockup; this app does not.
 
 Identity lives in layout, radius, type scale, and density — not in a dark shell, not in a 135° wash, not in a second house mark. `html`, `body`, and `#root` fill the iframe height (`height: 100%`, `min-height: 0`). Direct visits stay a paper blank. Spanish UI copy.
 
 **Key Characteristics:**
 
-- Paper ground, ink type, gold as metal only
+- Paper ground, white plates, ink type; gold only on primary Continuar, 1px hairlines, and focus
 - Source Sans 3 questions at UI size (20px, 24px from `md`); Bebas for short strings (`n / 5`, `S1`/`S2` kickers, `Disponible`)
 - Sticky named **Atrás** / **Continuar**; progress `{currentStep + 1} / {steps.length}` in Bebas ink
 - No HIOXX logo, no portal lockup inside the iframe
@@ -124,16 +125,17 @@ Operate invariants (shipped with the paper shell; keep them):
 
 ## Colors
 
-Restrained stationery: neutrals are paper + ink. One metal accent. Red is error (and the lockup bar, unused as a fill). Green exists in the sampled lockup file and is not UI chrome.
+Restrained stationery: neutrals are paper + plate + ink. One metal accent. Red is error (and the lockup bar, unused as a fill). Green exists in the sampled lockup file and is not UI chrome.
 
 ### Primary
 
-- **Metal Gold** (`gold`): Primary CTA fill (**Continuar**, **Reiniciar**), 1px plate hairlines at 20% opacity, focus outline, selected-option wash. Ink label on gold. Hover uses **Bronze** (`gold-bronze`). Not body text on paper.
+- **Metal Gold** (`gold`): Primary CTA fill (**Continuar**, **Reiniciar**), 1px plate hairlines at 20% opacity, focus outline. Ink label on gold. Hover uses **Bronze** (`gold-bronze`). Not body text, not selected-row wash, not progress.
 
 ### Neutral
 
-- **Cream Paper** (`paper`): Page, iframe, sticky footer, plates, JWT deny, session hydrate. Nested surfaces stay paper plus hairline — not white glass.
-- **Navy Ink** (`ink`): Body, questions, chrome words, Bebas progress, letter grids. Muted ink at 35–70% for placeholders, helpers, and forthcoming rows.
+- **Cream Paper** (`paper`): Page, iframe, sticky footer, JWT deny, session hydrate.
+- **White Plate** (`plate`): Nested reading surfaces — featured well, summary, map frame, results accordion, S1 name well, dropdown. Solid white, not `bg-white/60` glass.
+- **Navy Ink** (`ink`): Body, questions, chrome words, Bebas progress `n / 5`, letter grids, selected-row check. Muted ink at 35–70% for placeholders, helpers, and forthcoming rows.
 - **Ink-adjacent Dark** (`dark`): Token only. Not a page fill.
 
 ### Tertiary
@@ -145,7 +147,7 @@ Restrained stationery: neutrals are paper + ink. One metal accent. Red is error 
 
 **The Paper Page Rule.** The page is paper. `dark` is not a fill. Drop every ink-inverted shell.
 
-**The Metal, Not Type Rule.** Gold is a capsule, a hairline, or a focus ring. Never 16px gold text on cream.
+**The Metal, Not Type Rule.** Gold is a capsule, a 1px hairline, or a focus ring. Never 16px gold text on cream. Never gold/5–20 fills on plates. Progress is ink.
 
 ## Typography
 
@@ -184,13 +186,13 @@ Operate density inside the iframe. One capture step at a time, centered in a scr
 
 ## Elevation & Depth
 
-Flat stationery. Depth is a 1px gold hairline at 20% plus radius, not shadow and not glass. No `box-shadow` on plates, buttons, or the footer. Dropdowns are paper plates with the same hairline, stacked in z-index, not lifted.
+Flat stationery. Depth is a white plate on cream paper plus a 1px gold hairline at 20%, not shadow and not glass. No `box-shadow` on plates, buttons, or the footer. Dropdowns are white plates with the same hairline, stacked in z-index, not lifted.
 
-Hover is a color shift (gold hairline, gold-10 wash, bronze fill) with a 200ms color transition. Step changes fade opacity 0.2s. `prefers-reduced-motion` disables smooth scrolling.
+Hover is a color shift (ink/20 on secondary borders, bronze fill on the capsule) with a 200ms color transition. Step changes fade opacity 0.2s. `prefers-reduced-motion` disables smooth scrolling.
 
 ### Named Rules
 
-**The Paper-on-Paper Rule.** Nested surfaces stay paper. No `bg-white/60 backdrop-blur`, no 135° white–gold–blue wash.
+**The Paper-on-Paper Rule.** The page is paper. Nested surfaces are solid white plates, not gold wash and not `bg-white/60 backdrop-blur`. No 135° white–gold–blue wash.
 
 ## Shapes
 
@@ -210,13 +212,13 @@ Do not pill nav. This iframe has no nav.
 
 - **Shape:** Capsule on primary (`rounded-cta`); 12px on secondary (`rounded-control`).
 - **Primary:** Gold fill, ink 16px semibold, padding 8×32. Hover bronze. Disabled: ink at 10% fill, 40% label, not-allowed.
-- **Secondary / hairline:** Paper, ink label, 16px medium, padding 8×16, ink/10 border, gold border on hover. Used for **Atrás**, **Editar datos**, **Volver al resumen**, **Nuevo cálculo**.
+- **Secondary / hairline:** Paper, ink label, 16px medium, padding 8×16, ink/10 border, ink/20 border on hover. Used for **Atrás**, **Editar datos**, **Volver al resumen**, **Nuevo cálculo**.
 - **Focus:** Global 2px gold ring, 2px offset.
 
 ### Cards / Containers
 
 - **Corner Style:** Plate 24px
-- **Background:** Paper
+- **Background:** White plate
 - **Shadow Strategy:** None
 - **Border:** 1px gold at 20%
 - **Internal Padding:** 24–32px on featured plates; 12px on coordinate cards
@@ -229,7 +231,7 @@ Featured Pitagórico plate is a whole-button well (`p-8`) with Bebas **Disponibl
 - **Focus:** Rule turns gold; native select caret turns gold. Search field inside the menu is the same underline language.
 - **Error:** Rule `red` at 50%; message 14px red, centered, 16px below. Accents are rejected, not stripped — the typed value stays visible.
 - **Placeholder:** Ink at 35%.
-- **Select menu:** Control radius, paper, gold/20 border, max height 16rem. Selected row gold/20; check mark in gold.
+- **Select menu:** Control radius, white plate, gold/20 hairline, max height 16rem. Selected row ink/8; check mark in ink.
 
 ### Navigation
 
@@ -245,7 +247,7 @@ Direct URL and failed JWT: a full-height paper `div` with `aria-label="Acceso de
 
 ### Results
 
-Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómica; a disabled **Próximas secciones** row). S1: name in a soft gold/5 plate, Bebas letters, tabular numbers in control-radius wells. S2: word columns, `Suma total` spanning `grid-column: 1 / -1`. Footer actions: hairline **Nuevo cálculo**, capsule **Reiniciar**.
+Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómica; a disabled **Próximas secciones** row). S1: name in a white plate with gold/20 hairline, Bebas letters, tabular numbers in control-radius wells. S2: word columns, `Suma total` spanning `grid-column: 1 / -1`. Footer actions: hairline **Nuevo cálculo**, capsule **Reiniciar**.
 
 ## Do's and Don'ts
 
@@ -269,4 +271,4 @@ Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómi
 - **Don't** use `min-h-screen` / `100vh`, `rounded-md` SaaS cards, or glass stacks.
 - **Don't** strip `josé maría` into `JOS MARA`.
 - **Don't** preview a fake S1 grid or a real person’s numbers as marketing inside this tool’s type list.
-- **Don't** write gold at 16px on cream.
+- **Don't** write gold at 16px on cream, wash plates with gold/5–20, or set progress `n / 5` in gold.
