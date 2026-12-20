@@ -163,6 +163,6 @@ Ver `docs/DESIGN.md`.
 | `zod` | Validación de schemas |
 | `react-router-dom` | Routing multi-fase |
 | `country-state-city` | Selectores geográficos |
-| `leaflet` + `react-leaflet` | Mapa interactivo |
+| `leaflet` | Mapa interactivo (un init por contenedor; hidrata lat/lon sin remount) |
 | `framer-motion` | Animaciones UI |
 | `dayjs` | Manejo de fechas |

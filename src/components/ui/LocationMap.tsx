@@ -1,11 +1,4 @@
-import { useEffect, useState } from "react";
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  useMap,
-  useMapEvents,
-} from "react-leaflet";
+import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -27,7 +20,7 @@ L.Icon.Default.mergeOptions({
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
 });
 
-const WORLD_CENTER: [number, number] = [20, 0];
+const WORLD_CENTER: L.LatLngExpression = [20, 0];
 const WORLD_ZOOM = 2;
 const DETAIL_ZOOM = 13;
 
@@ -40,106 +33,114 @@ interface LocationMapProps {
   onPositionChange?: (lat: number, lon: number) => void;
 }
 
-function MapUpdater({
-  latitude,
-  longitude,
-}: {
-  latitude: number | null;
-  longitude: number | null;
-}) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (latitude !== null && longitude !== null) {
-      map.setView([latitude, longitude], DETAIL_ZOOM);
-    }
-  }, [latitude, longitude, map]);
-
-  return null;
-}
-
-function MapClickHandler({
-  onPositionChange,
-}: {
-  onPositionChange: (lat: number, lon: number) => void;
-}) {
-  useMapEvents({
-    click(event) {
-      onPositionChange(event.latlng.lat, event.latlng.lng);
-    },
-  });
-  return null;
-}
-
+/**
+ * Leaflet must init once per DOM node. react-leaflet MapContainer remounts on
+ * StrictMode and on lat/lon hydrate ("Map container is already initialized").
+ */
 export function LocationMap({
   latitude,
   longitude,
-  city,
-  country,
-  state,
   onPositionChange,
 }: LocationMapProps) {
-  const [mounted, setMounted] = useState(false);
-
-  const hasLocationSelection =
-    country != null && state != null && city != null;
-  const hasCoordinates = latitude !== null && longitude !== null;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const markerRef = useRef<L.Marker | null>(null);
+  const onPositionChangeRef = useRef(onPositionChange);
+  const latitudeRef = useRef(latitude);
+  const longitudeRef = useRef(longitude);
 
   useEffect(() => {
-    if (!hasLocationSelection) {
-      const timeoutId = window.setTimeout(() => setMounted(false), 0);
-      return () => window.clearTimeout(timeoutId);
+    onPositionChangeRef.current = onPositionChange;
+    latitudeRef.current = latitude;
+    longitudeRef.current = longitude;
+  });
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || mapRef.current) {
+      return;
     }
-    const timeoutId = window.setTimeout(() => setMounted(true), 0);
-    return () => {
-      window.clearTimeout(timeoutId);
-      setMounted(false);
+
+    const startLat = latitudeRef.current;
+    const startLon = longitudeRef.current;
+    const hasStart = startLat !== null && startLon !== null;
+
+    const map = L.map(el, {
+      center: hasStart ? [startLat, startLon] : WORLD_CENTER,
+      zoom: hasStart ? DETAIL_ZOOM : WORLD_ZOOM,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    map.on("click", (event: L.LeafletMouseEvent) => {
+      onPositionChangeRef.current?.(event.latlng.lat, event.latlng.lng);
+    });
+
+    mapRef.current = map;
+
+    const rafId = window.requestAnimationFrame(() => {
+      map.invalidateSize();
+    });
+    const onResize = () => {
+      map.invalidateSize();
     };
-  }, [hasLocationSelection]);
+    window.addEventListener("resize", onResize);
 
-  if (!hasLocationSelection || !mounted) {
-    return null;
-  }
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+      map.remove();
+      mapRef.current = null;
+      markerRef.current = null;
+    };
+  }, []);
 
-  const displayCenter: [number, number] = hasCoordinates
-    ? [latitude!, longitude!]
-    : WORLD_CENTER;
-  const displayZoom = hasCoordinates ? DETAIL_ZOOM : WORLD_ZOOM;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) {
+      return;
+    }
+
+    if (latitude === null || longitude === null) {
+      if (markerRef.current) {
+        markerRef.current.remove();
+        markerRef.current = null;
+      }
+      return;
+    }
+
+    const next: L.LatLngExpression = [latitude, longitude];
+    map.setView(next, DETAIL_ZOOM);
+
+    if (markerRef.current) {
+      markerRef.current.setLatLng(next);
+      return;
+    }
+
+    const marker = L.marker(next, {
+      draggable: onPositionChangeRef.current !== undefined,
+    });
+    marker.on("dragend", () => {
+      const latlng = marker.getLatLng();
+      onPositionChangeRef.current?.(latlng.lat, latlng.lng);
+    });
+    marker.addTo(map);
+    markerRef.current = marker;
+  }, [latitude, longitude]);
 
   return (
     <div className="h-60 w-full overflow-hidden rounded-plate border border-gold/20 bg-plate">
-      <MapContainer
-        center={displayCenter}
-        zoom={displayZoom}
-        scrollWheelZoom={false}
+      <div
+        ref={containerRef}
         className="h-full w-full rounded-plate"
         style={{ zIndex: 0 }}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        {hasCoordinates && (
-          <Marker
-            position={[latitude!, longitude!]}
-            draggable={onPositionChange !== undefined}
-            eventHandlers={
-              onPositionChange
-                ? {
-                    dragend: (event) => {
-                      const latlng = event.target.getLatLng();
-                      onPositionChange(latlng.lat, latlng.lng);
-                    },
-                  }
-                : undefined
-            }
-          />
-        )}
-        {onPositionChange && (
-          <MapClickHandler onPositionChange={onPositionChange} />
-        )}
-        <MapUpdater latitude={latitude} longitude={longitude} />
-      </MapContainer>
+        role="application"
+        aria-label="Mapa de ubicación"
+      />
     </div>
   );
 }
