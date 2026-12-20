@@ -24,13 +24,13 @@ Pasos de captura (UX): nombre → fecha (día/mes/año) → lugar (país/departa
 | Hora | Militar `HH:mm`. |
 | RH | A± B± AB± O± y OTRA (+ texto). |
 
-Fecha, lugar, hora y RH se guardan en el perfil. Pitagórico S1–S2 + Núcleo / Protones / Neutrón / Espectros usa el nombre. Destinos y ciclos personales/universales usan la fecha de nacimiento. El mapa Leaflet es captura, no entra al motor.
+Fecha, lugar, hora y RH se guardan en el perfil. Pitagórico S1–S2 + Núcleo / Protones / Neutrón / Espectros usa el nombre. Destinos, ciclos y pináculos usan la fecha de nacimiento. El mapa Leaflet es captura, no entra al motor.
 
 ## Tipos
 
 | ID | Estado |
 |----|--------|
-| `pitagorico` | Activo S1–S2 + Núcleo / Protones / Neutrón / Espectros + destinos / ciclos |
+| `pitagorico` | Activo S1–S2 + Núcleo / Protones / Neutrón / Espectros + destinos / ciclos + pináculos |
 | `estudio-cuantico` | Próximamente |
 | `hebreo` | Próximamente |
 | `caldeo` | Próximamente |
@@ -65,7 +65,30 @@ Año, primera reducción (`años` BG): suma de dígitos; si el año contiene 11 
 
 Ciclos personal y universal del año de cálculo (año calendario en curso): misma suma día+mes+año (personal) o primera reducción del año (universal). Intermedios AN conservan 11 y 22.
 
-No hay mapas Caldeo/Hebreo. Pináculos y calendario mensual quedan fuera.
+## Pináculos (mismo bloque Excel que etapas / desafíos)
+
+UI `Coaching Cuántico!K42:M50` (etapas, pináculos, desafíos). Motor `AJ4!AB52` / `AD52` / `AC51` / `AC50` (1ª–4ª OP). No se inventan mapas Caldeo/Hebreo. Calendario mensual (`_mes*` como DB de días) queda fuera: los valores de OP se reconstruyen con las tablas `dias` / `meses` / `años` / Destinos ya usadas en destinos.
+
+Claves (no son las mismas que el crudo de destinos):
+
+- Mes: `meses` col 2 (igual que destinos: 10→1, **11→11**, **12→3**).
+- Día: `dias` col 3 (AY), no AX. Conserva **11 y 22**; **12→3**; **no conserva 10** (19→1, 28→1). Destinos sigue usando AX (19→10).
+- Año: `años` BH (una suma de dígitos de BG, conservando 11 y 22). Si BG es 19, 28 o 37 (`AJ4!AJ53`), usa BI (el 10 se reduce a 1). Equivale a reducir BG sin conservar 10.
+
+Suma de pináculo (reconstruida de `_mes*` 1198/1210 filas; Excel CE–CH):
+
+- **1+1 → 11**, **2+2 → 22**
+- Si no: suma y reducir: conservar **11 y 22**; **12→3**; **10→1** (nunca display `10/1` en pináculos)
+- P1 = mes+día, P2 = día+año, P3 = P1+P2, P4 = mes+año
+- Display: `11/2`, `22/4`, o el dígito (compuestos Destinos ya enviados)
+
+Caso nacimiento **15 / 3 / 1965** (`AJ4` clave mes 3, día 6, año 3 = BH de 21): pináculos **9, 9, 9, 6**. Nombre JULIO… sigue 110 / 56 / 54 / 64.
+
+Etapas (edades, misma fila): 1ª dura `36 − Destinos col 3` (kept: 10/11/22 se quedan); luego tres tramos de 9 años y 4ª en adelante. Para destino 3: 0–33, 34–42, 43–51, 52+.
+
+**Pendiente (no inventar):** 12 celdas P3 de `_mes*` no coinciden con esa suma (p. ej. `2,2,5` tabla P3=2 vs 11; `2,7,4` tabla P3=11 vs 2). Desafíos (`AB54`/`AD54`/`AC55`/`AC56`, |a−b| con 11→2 y 22→4) no se implementan: 4 celdas C3 conflictivas y Santiago aprobó solo pináculos.
+
+No hay mapas Caldeo/Hebreo. Calendario mensual queda fuera.
 
 ## Acceso (iframe)
 
@@ -73,4 +96,4 @@ El portal firma un JWT HS256 de 5 minutos (`iss=qspqi-web-main`, `aud=qspqi-web-
 
 ## Fuera de esta versión
 
-Pináculos, calendario mensual, impresión, motores no pitagóricos (Caldeo/Hebreo/Estudio Cuántico), auth. No inventar homólogos Caldeo/Hebreo.
+Calendario mensual, impresión, motores no pitagóricos (Caldeo/Hebreo/Estudio Cuántico), auth, desafíos (mismo bloque, no aprobados). 12 celdas P3 de `_mes*` vs fórmula: pendientes. No inventar homólogos Caldeo/Hebreo.

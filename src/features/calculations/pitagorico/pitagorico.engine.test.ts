@@ -9,6 +9,8 @@ import {
   yearFirstReduction,
   destinosLookup,
   anIntermediate,
+  pinnacleReduce,
+  pinnacleAdd,
 } from "./pitagorico.engine";
 import type { HioxxProfile } from "../core/types";
 
@@ -100,6 +102,7 @@ describe("calculatePitagorico", () => {
       "section2",
       "espectros",
       "destinos",
+      "pinaculos",
     ]);
     expect(result.destinos).toEqual({
       dayReduced: 6,
@@ -109,6 +112,28 @@ describe("calculatePitagorico", () => {
       display: "3",
       kept: 3,
     });
+    expect(result.pinaculos.keys).toEqual({ day: 6, month: 3, year: 3 });
+    expect(result.pinaculos.items.map((item) => item.value)).toEqual([
+      9, 9, 9, 6,
+    ]);
+    expect(result.pinaculos.items.map((item) => item.display)).toEqual([
+      "9",
+      "9",
+      "9",
+      "6",
+    ]);
+    expect(result.pinaculos.items.map((item) => [item.ageFrom, item.ageTo])).toEqual([
+      [0, 33],
+      [34, 42],
+      [43, 51],
+      [52, null],
+    ]);
+    expect(result.pinaculos.items.map((item) => [item.yearFrom, item.yearTo])).toEqual([
+      [1965, 1998],
+      [1999, 2007],
+      [2008, 2016],
+      [2017, null],
+    ]);
   });
 
   it("maps JULIO letters correctly in section1", () => {
@@ -221,6 +246,87 @@ describe("anIntermediate", () => {
     expect(anIntermediate(13)).toBe(4);
     expect(anIntermediate(24)).toBe(6);
     expect(anIntermediate(30)).toBe(3);
+  });
+});
+
+describe("pinnacleReduce (dias AY / años BH)", () => {
+  it("keeps 11 and 22; 12→3; does not keep 10", () => {
+    expect(pinnacleReduce(11)).toBe(11);
+    expect(pinnacleReduce(22)).toBe(22);
+    expect(pinnacleReduce(12)).toBe(3);
+    expect(pinnacleReduce(10)).toBe(1);
+    expect(pinnacleReduce(15)).toBe(6);
+    expect(pinnacleReduce(19)).toBe(1);
+    expect(pinnacleReduce(28)).toBe(1);
+    expect(pinnacleReduce(29)).toBe(11);
+    expect(pinnacleReduce(21)).toBe(3);
+  });
+
+  it("differs from destinos AX on 19 and 28", () => {
+    expect(reduceDay(19)).toBe(10);
+    expect(pinnacleReduce(19)).toBe(1);
+    expect(reduceDay(28)).toBe(10);
+    expect(pinnacleReduce(28)).toBe(1);
+  });
+});
+
+describe("pinnacleAdd", () => {
+  it("forms 11 from 1+1 and 22 from 2+2", () => {
+    expect(pinnacleAdd(1, 1)).toBe(11);
+    expect(pinnacleAdd(2, 2)).toBe(22);
+  });
+
+  it("keeps 11 and 22; reduces 10 to 1; 12 to 3", () => {
+    expect(pinnacleAdd(5, 6)).toBe(11);
+    expect(pinnacleAdd(11, 11)).toBe(22);
+    expect(pinnacleAdd(1, 9)).toBe(1);
+    expect(pinnacleAdd(3, 9)).toBe(3);
+    expect(pinnacleAdd(9, 9)).toBe(9);
+  });
+});
+
+describe("pinaculos 15/3/1965", () => {
+  it("uses year BH (3) not BG (21) and matches AJ4 030603", () => {
+    const result = calculatePitagorico(canonicalProfile);
+    expect(result.destinos.yearFirstReduction).toBe(21);
+    expect(result.pinaculos.keys.year).toBe(3);
+    expect(result.pinaculos.items.map((item) => item.value)).toEqual([
+      9, 9, 9, 6,
+    ]);
+  });
+
+  it("keeps JULIO name totals 110 / 56 / 54 / 64", () => {
+    const result = calculatePitagorico(canonicalProfile);
+    expect(result.section2.totalSum).toBe(110);
+    expect(result.section2.nucleo).toBe(56);
+    expect(result.section2.protones).toBe(54);
+    expect(result.section2.neutron).toBe(64);
+  });
+
+  it("uses day 19 as pináculo key 1, not destinos 10", () => {
+    const result = calculatePitagorico({
+      ...canonicalProfile,
+      birthDate: "1965-03-19",
+    });
+    expect(result.pinaculos.keys.day).toBe(1);
+    expect(result.destinos.dayReduced).toBe(10);
+    expect(result.pinaculos.items.map((item) => item.value)).toEqual([
+      4, 4, 8, 6,
+    ]);
+  });
+
+  it("displays 11/2 when 1+1 forms a compound pináculo", () => {
+    const result = calculatePitagorico({
+      ...canonicalProfile,
+      birthDate: "2000-01-01",
+    });
+    expect(result.pinaculos.keys).toEqual({ day: 1, month: 1, year: 2 });
+    expect(result.pinaculos.items.map((item) => item.display)).toEqual([
+      "11/2",
+      "3",
+      "5",
+      "3",
+    ]);
   });
 });
 

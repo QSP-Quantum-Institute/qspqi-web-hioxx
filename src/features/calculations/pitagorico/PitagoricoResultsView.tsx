@@ -7,6 +7,7 @@ import { LetterHomologSection } from "./components/LetterHomologSection";
 import { AtomicVibrationSection } from "./components/AtomicVibrationSection";
 import { EspectrosSection } from "./components/EspectrosSection";
 import { DestinosSection } from "./components/DestinosSection";
+import { PinaculosSection } from "./components/PinaculosSection";
 import { cn } from "../../../utils/cn";
 
 interface Props {
@@ -61,8 +62,14 @@ export function PitagoricoResultsView({ result, profile }: Props) {
               content: <DestinosSection result={result} theme={theme} />,
             },
             {
+              id: "pinaculos",
+              title: "Pináculos (oportunidades)",
+              defaultOpen: true,
+              content: <PinaculosSection result={result} theme={theme} />,
+            },
+            {
               id: "section-future",
-              title: "Próximas secciones",
+              title: "Calendario mensual",
               disabled: true,
               content: null,
             },

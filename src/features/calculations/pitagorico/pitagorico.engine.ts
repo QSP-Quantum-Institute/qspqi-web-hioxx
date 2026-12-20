@@ -8,6 +8,7 @@ import { PITAGORICO_HOMOLOG_MAP } from "./pitagorico.homolog";
 import type {
   DestinosLookup,
   EspectrosCounts,
+  PinaculoItem,
   PitagoricoResult,
 } from "./pitagorico.types";
 
@@ -105,6 +106,64 @@ export function anIntermediate(value: number): number {
     return value;
   }
   return value > 9 ? digitSum(value) : value;
+}
+
+/**
+ * dias AY / años BH (AJ53): keep 11 and 22; 12 → 3; 10 → 1.
+ * Destinos AX keeps 10 (19→10); pináculos do not.
+ */
+export function pinnacleReduce(value: number): number {
+  const n = Math.trunc(Math.abs(value));
+  if (n <= 9) {
+    return n;
+  }
+  if (n === 11 || n === 22) {
+    return n;
+  }
+  if (n === 12) {
+    return 3;
+  }
+  const sum = digitSum(n);
+  if (sum === 11 || sum === 22) {
+    return sum;
+  }
+  if (sum === 12) {
+    return 3;
+  }
+  if (sum === 10) {
+    return 1;
+  }
+  return sum > 9 ? pinnacleReduce(sum) : sum;
+}
+
+/** Excel CE–CH reconstructed: 1+1→11, 2+2→22, else pinnacleReduce(a+b). */
+export function pinnacleAdd(a: number, b: number): number {
+  if (a === 1 && b === 1) {
+    return 11;
+  }
+  if (a === 2 && b === 2) {
+    return 22;
+  }
+  return pinnacleReduce(a + b);
+}
+
+function pinaculoStage(
+  ordinal: 1 | 2 | 3 | 4,
+  value: number,
+  ageFrom: number,
+  ageTo: number | null,
+  birthYear: number
+): PinaculoItem {
+  const lookup = destinosLookup(value);
+  return {
+    ordinal,
+    value,
+    display: lookup.display,
+    ageFrom,
+    ageTo,
+    yearFrom: birthYear + ageFrom,
+    yearTo: ageTo === null ? null : birthYear + ageTo,
+  };
 }
 
 function parseBirthDateParts(birthDate: string): {
@@ -240,6 +299,15 @@ export function calculatePitagorico(
     universalKept === 11 || universalKept === 22 ? universalKept : calcYearFirst
   );
 
+  const dayP = pinnacleReduce(day);
+  const monthP = reduceMonth(month);
+  const yearP = pinnacleReduce(yearReduced);
+  const p1 = pinnacleAdd(monthP, dayP);
+  const p2 = pinnacleAdd(dayP, yearP);
+  const p3 = pinnacleAdd(p1, p2);
+  const p4 = pinnacleAdd(monthP, yearP);
+  const firstEndAge = 36 - destino.kept;
+
   return {
     fullName,
     section1: { words: wordBreakdowns },
@@ -266,6 +334,21 @@ export function calculatePitagorico(
         display: universal.display,
       },
     },
-    completedSections: ["section1", "section2", "espectros", "destinos"],
+    pinaculos: {
+      keys: { day: dayP, month: monthP, year: yearP },
+      items: [
+        pinaculoStage(1, p1, 0, firstEndAge, year),
+        pinaculoStage(2, p2, firstEndAge + 1, firstEndAge + 9, year),
+        pinaculoStage(3, p3, firstEndAge + 10, firstEndAge + 18, year),
+        pinaculoStage(4, p4, firstEndAge + 19, null, year),
+      ],
+    },
+    completedSections: [
+      "section1",
+      "section2",
+      "espectros",
+      "destinos",
+      "pinaculos",
+    ],
   };
 }

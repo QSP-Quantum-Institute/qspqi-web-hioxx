@@ -1,17 +1,17 @@
 # Cálculo Pitagórico
 
-## Estado: active (S1–S2 + Núcleo / Protones / Neutrón / Espectros + destinos / ciclos)
+## Estado: active (S1–S2 + Núcleo / Protones / Neutrón / Espectros + destinos / ciclos + pináculos)
 
 ## Descripción
 
-Cálculo basado en numerología pitagórica. `fullName` alimenta S1–S2 y personalidad. `birthDate` alimenta destinos y ciclos (Excel `dias` / `meses` / `años` / `Destinos`). Lugar (mapa Leaflet), hora y RH se capturan y no entran a este motor. Sin mapas Caldeo/Hebreo.
+Cálculo basado en numerología pitagórica. `fullName` alimenta S1–S2 y personalidad. `birthDate` alimenta destinos, ciclos y pináculos (Excel `dias` / `meses` / `años` / `Destinos`; pináculos reconstruidos de `_mes*` OP, no el calendario diario). Lugar (mapa Leaflet), hora y RH se capturan y no entran a este motor. Sin mapas Caldeo/Hebreo.
 
 ## Datos de entrada requeridos
 
 | Campo | Requerido | Uso actual |
 |-------|:---------:|------------|
 | `fullName` | ✓ | S1, S2, Núcleo, Protones, Neutrón, Espectros |
-| `birthDate` | ✓ | Destinos / ciclos |
+| `birthDate` | ✓ | Destinos / ciclos / pináculos |
 | `birthTime` | — | Fuera |
 | Ubicación + coords | — | Captura (mapa); fuera del motor |
 | `bloodType` | — | Fuera |
@@ -111,6 +111,15 @@ destino = destinosLookup(destinoRaw)   // BR display, BS kept
 personalYearRaw = dayR + monthR + yearFirstReduction(calcYear)
 personalYear = destinosLookup(personalYearRaw) with AN keep 11/22
 universalYear = keepMaster(yearFirstReduction(calcYear))
+
+dayP = pinnacleReduce(day)           // dias AY, no AX: 10 not kept
+monthP = reduceMonth(month)          // meses BC
+yearP = pinnacleReduce(yearFirstReduction(year)) // años BH / AJ53
+P1 = pinnacleAdd(monthP, dayP)       // 1+1→11, 2+2→22; keep 11/22; 12→3; 10→1
+P2 = pinnacleAdd(dayP, yearP)
+P3 = pinnacleAdd(P1, P2)
+P4 = pinnacleAdd(monthP, yearP)
+firstEndAge = 36 - destinos.kept     // Destinos col 3
 ```
 
 ## Destinos y ciclos (Excel, no Formas)
@@ -154,7 +163,54 @@ Año de cálculo = año calendario en curso (Excel `Coaching Cuántico!H53`).
 - **Ciclo anual personal:** día reducido + mes reducido + BG del año de cálculo → Destinos. Intermedios AN: si el valor es 11 o 22, se conserva (`AJ4!AN37`–`AN39`).
 - **Año universal:** BG del año de cálculo; 11 y 22 se conservan en el intermedio.
 
-Pináculos, desafíos y calendario mensual: fuera.
+## Pináculos y etapas (Excel, mismo bloque)
+
+Fuente UI: `Coaching Cuántico!D42:M50`. Valores OP: `AJ4!AB52` (1ª), `AD52` (2ª), `AC51` (3ª), `AC50` (4ª) = `VLOOKUP` en `_mes1`…`_mes9` / `_mes11` col 2–5. Esas tablas son también la DB del calendario; **no se copian**. La suma de abajo reproduce CE–CH salvo 12 P3 pendientes.
+
+### Claves (Z53)
+
+| Pieza | Celda | Tabla | vs destinos |
+|-------|-------|-------|-------------|
+| Mes | `X53` | `meses` col 2 | igual |
+| Día | `AH53` | `dias` col 3 (AY) | destinos usa AX; AY **no guarda 10** |
+| Año | `AJ53` | `años` col 3 (BH), o col 4 (BI) si BG ∈ {19, 28, 37} | destinos usa BG |
+
+`pinnacleReduce`: conservar **11, 22**; **12 → 3**; **10 → 1**; resto suma de dígitos.
+
+Día 15 → 6. Mes 3 → 3. Año 1965 BG=21 → BH=3.
+
+### Suma (`pinnacleAdd`)
+
+```
+si a==1 y b==1 → 11
+si a==2 y b==2 → 22
+si no → pinnacleReduce(a+b)
+```
+
+P1 = mes+día, P2 = día+año, P3 = P1+P2, P4 = mes+año.
+
+Display: `11/2`, `22/4` (nunca `10/1`).
+
+**15 / 3 / 1965:** 3+6=9, 6+3=9, 9+9=18→9, 3+3=6 → **9, 9, 9, 6** (fila `_mes3` clave `030603`).
+
+### Etapas (edades)
+
+`G44 = 36 − VLOOKUP(H37, Destinos, 3)` (O37 vacío). Kept 10/11/22 no se colapsan.
+
+| Etapa | Edades | Años (1965, destino 3) |
+|-------|--------|------------------------|
+| 1ª | 0 … `36−kept` | 1965–1998 |
+| 2ª | +1 … +9 | 1999–2007 |
+| 3ª | +1 … +9 | 2008–2016 |
+| 4ª | +1 en adelante | 2017+ |
+
+### Pendiente
+
+- 12 P3 en `_mes*` vs `pinnacleAdd(P1,P2)`: `(2,2,5)` tabla 2 vs 11; `(2,7,4)` `(3,6,5)` `(4,5,6)` `(4,7,2)` `(5,4,7)` `(6,5,4)` `(6,5,22)` `(7,4,5)` `(11,7,4)` tabla 11 vs 2; `(2,9,11)` `(11,9,2)` tabla 22 vs 4.
+- Desafíos (cols 6–9, \|unidad(a)−unidad(b)\| con 11→2, 22→4): 4 C3 conflictivos; no se implementan.
+- Calendario mensual: fuera.
+
+## Formato de salida
 
 ## Formato de salida
 
@@ -183,7 +239,19 @@ interface PitagoricoResult {
     personalYear: { raw: number; display: string; kept: number };
     universalYear: { firstReduction: number; kept: number; display: string };
   };
-  completedSections: ("section1" | "section2" | "espectros" | "destinos")[];
+  pinaculos: {
+    keys: { day: number; month: number; year: number };
+    items: {
+      ordinal: 1 | 2 | 3 | 4;
+      value: number;
+      display: string;
+      ageFrom: number;
+      ageTo: number | null;
+      yearFrom: number;
+      yearTo: number | null;
+    }[];
+  };
+  completedSections: ("section1" | "section2" | "espectros" | "destinos" | "pinaculos")[];
 }
 ```
 
@@ -195,6 +263,8 @@ interface PitagoricoResult {
 
 Destino (misma persona, fecha `1965-03-15`): 6 + 3 + 21 = 30 → display `3`.
 
+Pináculos (misma fecha): claves 6 / 3 / 3 → **9, 9, 9, 6**. Etapas 0–33 / 34–42 / 43–51 / 52+.
+
 Verificación manual:
 
 - JULIO: 1+3+3+9+6 = 22. Vocales U I O = 3+9+6 = 18
@@ -205,8 +275,9 @@ Verificación manual:
 
 ## UI
 
-- Acordeón S1 / S2 / Espectros / Destinos y ciclos; S2 muestra la matriz y Núcleo / Protones / Neutrón
+- Acordeón S1 / S2 / Espectros / Destinos y ciclos / Pináculos; S2 muestra la matriz y Núcleo / Protones / Neutrón
 - Destinos: placas blancas, tipo ink, hairline gold 1px; compuestos `10/1` `11/2` `22/4`
+- Pináculos: cuatro placas blancas, ink, hairline gold 1px; 1ª–4ª + edades/años; compuestos `11/2` `22/4` (nunca `10/1`)
 - Tema: ink type, white plates, gold 1px hairline (ver `docs/DESIGN.md`)
 - Contenedor: `max-w-5xl`
 
@@ -215,8 +286,8 @@ Verificación manual:
 - Engine: `pitagorico.engine.ts`
 - Homólogo: `pitagorico.homolog.ts` (sin Ý; Ý solo en vocales)
 - Utils compartidos: `calculations/core/letterHomolog.utils.ts`
-- Tests: `pitagorico.engine.test.ts` (tablas día/mes/año + JULIO 110 / 56 / 54 / 64)
+- Tests: `pitagorico.engine.test.ts` (tablas día/mes/año + JULIO 110 / 56 / 54 / 64 + pináculos 15/3/1965)
 
 ## Fuera de esta versión
 
-Pináculos, calendario mensual. Caldeo / Hebreo no se inventan. S1–S2 y Núcleo/Protones siguen sin reducir.
+Calendario mensual. Desafíos (mismo bloque; no aprobados). 12 P3 de `_mes*` pendientes. Caldeo / Hebreo no se inventan. S1–S2 y Núcleo/Protones siguen sin reducir.
