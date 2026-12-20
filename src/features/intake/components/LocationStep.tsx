@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useStepperStore } from "../store/stepperStore";
 import { StepTitle } from "../../../components/ui/StepTitle";
@@ -13,37 +13,29 @@ const GEOCODE_FAIL_COPY =
 
 export function LocationStep() {
   const { data, updateData, errors, setError } = useStepperStore();
-  const [localCountry, setLocalCountry] = useState<string | null>(data.country);
-  const [localState, setLocalState] = useState<string | null>(data.state);
-  const [localCity, setLocalCity] = useState<string | null>(data.city);
-  const [localCountryName, setLocalCountryName] = useState<string | null>(
-    data.countryName
-  );
-  const [localStateName, setLocalStateName] = useState<string | null>(
-    data.stateName
-  );
   const [isGeocoding, setIsGeocoding] = useState(false);
   const [geocodingError, setGeocodingError] = useState<string | null>(null);
 
   const geocodeRequestIdRef = useRef(0);
   const userPinActiveRef = useRef(false);
 
-  const isLocationComplete = Boolean(localCountry && localState && localCity);
+  const isLocationComplete = Boolean(data.country && data.state && data.city);
 
   useEffect(() => {
     if (!isLocationComplete || userPinActiveRef.current) {
       return;
     }
 
-    const city = localCity!;
-    const state = localStateName || localState!;
-    const country = localCountryName || localCountry!;
+    if (data.latitude !== null && data.longitude !== null) {
+      return;
+    }
+
+    const city = data.city!;
+    const state = data.stateName || data.state!;
+    const country = data.countryName || data.country!;
 
     let cancelled = false;
     const requestId = ++geocodeRequestIdRef.current;
-
-    setIsGeocoding(true);
-    setGeocodingError(null);
 
     geocodeCity(city, state, country)
       .then((result) => {
@@ -67,16 +59,26 @@ export function LocationStep() {
         setIsGeocoding(false);
       });
 
+    const loading = window.setTimeout(() => {
+      if (!cancelled) {
+        setIsGeocoding(true);
+        setGeocodingError(null);
+      }
+    }, 0);
+
     return () => {
       cancelled = true;
+      window.clearTimeout(loading);
     };
   }, [
     isLocationComplete,
-    localCountry,
-    localState,
-    localCity,
-    localCountryName,
-    localStateName,
+    data.country,
+    data.state,
+    data.city,
+    data.countryName,
+    data.stateName,
+    data.latitude,
+    data.longitude,
     updateData,
   ]);
 
@@ -87,40 +89,35 @@ export function LocationStep() {
   };
 
   const handleCountryChange = (isoCode: string, name: string) => {
-    setLocalCountry(isoCode);
-    setLocalCountryName(name);
-    updateData("country", isoCode);
-    updateData("countryName", name);
+    updateData("country", isoCode || null);
+    updateData("countryName", name || null);
     setError("country", null);
     resetCoordinates();
   };
 
   const handleStateChange = (isoCode: string, name: string) => {
-    setLocalState(isoCode);
-    setLocalStateName(name);
-    updateData("state", isoCode);
-    updateData("stateName", name);
+    updateData("state", isoCode || null);
+    updateData("stateName", name || null);
     setError("state", null);
     resetCoordinates();
   };
 
   const handleCityChange = (city: string) => {
-    setLocalCity(city);
-    updateData("city", city);
+    updateData("city", city || null);
     setError("city", null);
     resetCoordinates();
   };
 
   return (
-    <div className="w-full space-y-8">
-      <StepTitle color="gold">¿Dónde naciste?</StepTitle>
+    <div className="w-full space-y-4">
+      <StepTitle>¿Dónde naciste?</StepTitle>
 
-      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         <div className="w-full">
           <CountryStateCitySelect
-            country={localCountry}
-            state={localState}
-            city={localCity}
+            country={data.country}
+            state={data.state}
+            city={data.city}
             onCountryChange={handleCountryChange}
             onStateChange={handleStateChange}
             onCityChange={handleCityChange}
@@ -135,9 +132,9 @@ export function LocationStep() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="mt-6 text-center"
+              className="mt-4 text-center"
             >
-              <p className="text-sm text-gray-500">Obteniendo ubicación...</p>
+              <p className="text-sm text-paper/60">Obteniendo ubicación...</p>
             </motion.div>
           )}
 
@@ -145,19 +142,19 @@ export function LocationStep() {
             <motion.p
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-6 text-sm text-yellow-600/70 text-center"
+              className="mt-4 text-sm text-gold text-center"
             >
               {geocodingError}
             </motion.p>
           )}
         </div>
 
-        <div className="w-full space-y-4">
+        <div className="w-full space-y-3">
           {isLocationComplete ? (
             <ErrorBoundary
               fallback={
-                <div className="w-full h-64 md:h-96 rounded-lg overflow-hidden bg-gray-100/50 flex items-center justify-center border border-gray-200/30">
-                  <p className="text-gray-400 text-center px-4">
+                <div className="w-full h-60 rounded-lg overflow-hidden bg-ink flex items-center justify-center border border-dark-200">
+                  <p className="text-paper/50 text-center px-4">
                     No se pudo cargar el mapa. Por favor, intenta seleccionar la
                     ubicación nuevamente.
                   </p>
@@ -167,9 +164,9 @@ export function LocationStep() {
               <LocationMap
                 latitude={data.latitude}
                 longitude={data.longitude}
-                city={localCity}
-                country={localCountryName || localCountry}
-                state={localStateName || localState}
+                city={data.city}
+                country={data.countryName || data.country}
+                state={data.stateName || data.state}
                 onPositionChange={(lat, lon) => {
                   userPinActiveRef.current = true;
                   updateData("latitude", lat);
@@ -185,8 +182,8 @@ export function LocationStep() {
               )}
             </ErrorBoundary>
           ) : (
-            <div className="w-full h-64 md:h-96 rounded-lg overflow-hidden bg-gray-100/50 flex items-center justify-center border border-gray-200/30">
-              <p className="text-gray-400 text-center px-4">
+            <div className="w-full h-60 rounded-lg overflow-hidden bg-ink flex items-center justify-center border border-dark-200">
+              <p className="text-paper/50 text-center px-4">
                 Selecciona país, estado y ciudad para ver el mapa
               </p>
             </div>
