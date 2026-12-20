@@ -1,3 +1,8 @@
+/**
+ * Paleta QSP Quantum Institute, muestreada del lockup color
+ * (`src/assets/logos/qsp-color.png`). Duplicada a propósito respecto al portal.
+ * Roles: paper = page ground, ink = type, gold = metal. dark is not a page fill.
+ */
 export const COLORS = {
   dark: {
     DEFAULT: "#0a0e1a",
@@ -6,37 +11,35 @@ export const COLORS = {
     200: "#3a3f4e",
     300: "#4a4f5e",
   },
+  ink: {
+    DEFAULT: "#182038",
+  },
   gold: {
-    DEFAULT: "#d4af37",
-    50: "#f4e8c1",
-    100: "#e8d5a3",
-    200: "#d4af37",
-    300: "#b8941f",
-    400: "#9a7a15",
+    DEFAULT: "#d4b924",
+    50: "#f0d878",
+    100: "#e8c860",
+    200: "#d4b924",
+    300: "#b08010",
+    400: "#8a640c",
   },
   red: {
-    DEFAULT: "#c41e3a",
+    DEFAULT: "#e02020",
     50: "#f5c2c9",
-    100: "#e88a96",
-    200: "#c41e3a",
-    300: "#a01a2f",
-    400: "#7c1424",
+    100: "#ee7a80",
+    200: "#e02020",
+    300: "#b81818",
+    400: "#8c1212",
   },
   green: {
-    DEFAULT: "#2d5016",
-    50: "#a8d18a",
-    100: "#7fb85a",
-    200: "#2d5016",
-    300: "#1f3610",
-    400: "#15200a",
+    DEFAULT: "#009040",
+    50: "#8ad4a8",
+    100: "#3fb06c",
+    200: "#009040",
+    300: "#006b30",
+    400: "#004820",
   },
-  lightBlue: {
-    DEFAULT: "#4a9eff",
-    50: "#e6f2ff",
-    100: "#b3d9ff",
-    200: "#4a9eff",
-    300: "#1a7fff",
-    400: "#0066cc",
+  paper: {
+    DEFAULT: "#f2efe6",
   },
 } as const;
 

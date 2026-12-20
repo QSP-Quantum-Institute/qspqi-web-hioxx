@@ -19,8 +19,8 @@ interface CalculationAccordionProps {
 
 export function CalculationAccordion({
   items,
-  borderClass = "border-gold/25",
-  textAccentClass = "text-gold",
+  borderClass = "border-gold/20",
+  textAccentClass = "text-ink",
 }: CalculationAccordionProps) {
   const [openIds, setOpenIds] = useState<Set<string>>(() => {
     const initial = new Set<string>();
@@ -48,7 +48,7 @@ export function CalculationAccordion({
           <div
             key={item.id}
             className={cn(
-              "rounded-xl border overflow-hidden bg-white/50 backdrop-blur-sm",
+              "overflow-hidden rounded-plate border bg-paper",
               borderClass,
               item.disabled && "opacity-50"
             )}
@@ -58,16 +58,16 @@ export function CalculationAccordion({
               onClick={() => toggle(item.id, item.disabled)}
               disabled={item.disabled}
               className={cn(
-                "w-full flex items-center justify-between px-5 py-4 text-left",
+                "flex w-full items-center justify-between px-5 py-4 text-left",
                 "transition-colors duration-200",
-                !item.disabled && "cursor-pointer hover:bg-white/40",
+                !item.disabled && "cursor-pointer hover:bg-gold/5",
                 item.disabled && "cursor-not-allowed"
               )}
             >
               <span
                 className={cn(
-                  "text-lg font-light display-font tracking-wide",
-                  item.disabled ? "text-gray-400" : textAccentClass
+                  "text-lg font-semibold tracking-normal",
+                  item.disabled ? "text-ink/40" : textAccentClass
                 )}
               >
                 {item.title}
@@ -77,7 +77,7 @@ export function CalculationAccordion({
                   animate={{ rotate: isOpen ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <ChevronDown className="w-5 h-5 text-gray-400" />
+                  <ChevronDown className="h-5 w-5 text-ink/50" />
                 </motion.span>
               )}
             </button>
@@ -88,10 +88,10 @@ export function CalculationAccordion({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  transition={{ duration: 0.2, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 pb-5 pt-1 border-t border-gray-100/80">
+                  <div className="border-t border-gold/20 px-5 pb-5 pt-1">
                     {item.content}
                   </div>
                 </motion.div>

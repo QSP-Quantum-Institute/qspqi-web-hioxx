@@ -1,8 +1,16 @@
 import { z } from "zod";
+import { hasForbiddenNameChars } from "../utils/foldAscii";
+
+export const FORBIDDEN_NAME_CHARS_MESSAGE =
+  "Usa letras sin acentos (A-Z), números y espacios";
 
 export const fullNameSchema = z
   .string()
   .min(1, "El nombre es requerido")
+  .refine(
+    (name) => !hasForbiddenNameChars(name),
+    FORBIDDEN_NAME_CHARS_MESSAGE
+  )
   .refine(
     (name) => name.trim().split(/\s+/).length >= 2,
     "Por favor ingresa tu nombre completo (mínimo nombre y apellido)"
@@ -13,7 +21,7 @@ export const fullNameSchema = z
   )
   .refine(
     (name) => /^[A-Z0-9\s]+$/.test(name.trim()),
-    "Solo se permiten letras, números y espacios"
+    FORBIDDEN_NAME_CHARS_MESSAGE
   );
 
 export const birthDateSchema = z

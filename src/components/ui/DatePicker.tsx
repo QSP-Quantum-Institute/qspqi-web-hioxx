@@ -196,7 +196,7 @@ export function DatePicker({
         <motion.p
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-sm text-red-200/70 text-center"
+          className="mt-4 text-sm text-red text-center"
         >
           {error}
         </motion.p>

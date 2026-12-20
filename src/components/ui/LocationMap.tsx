@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -9,7 +9,6 @@ import {
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-// Fix for default markers in Vite/React
 interface IconDefaultPrototype {
   _getIconUrl?: string;
 }
@@ -80,86 +79,44 @@ export function LocationMap({
   state,
   onPositionChange,
 }: LocationMapProps) {
-  const [isReady, setIsReady] = useState(false);
-  const [mapKey, setMapKey] = useState<string>("");
-  const previousCoordsRef = useRef<string>("");
-  const initializationAttemptedRef = useRef(false);
+  const [mounted, setMounted] = useState(false);
 
   const hasLocationSelection =
     country != null && state != null && city != null;
   const hasCoordinates = latitude !== null && longitude !== null;
 
-  const shouldRenderMap = hasLocationSelection;
+  useEffect(() => {
+    if (!hasLocationSelection) {
+      const timeoutId = window.setTimeout(() => setMounted(false), 0);
+      return () => window.clearTimeout(timeoutId);
+    }
+    const timeoutId = window.setTimeout(() => setMounted(true), 0);
+    return () => {
+      window.clearTimeout(timeoutId);
+      setMounted(false);
+    };
+  }, [hasLocationSelection]);
+
+  if (!hasLocationSelection || !mounted) {
+    return null;
+  }
 
   const displayCenter: [number, number] = hasCoordinates
     ? [latitude!, longitude!]
     : WORLD_CENTER;
   const displayZoom = hasCoordinates ? DETAIL_ZOOM : WORLD_ZOOM;
 
-  const coordsKey = hasCoordinates
-    ? `${latitude!.toFixed(4)}-${longitude!.toFixed(4)}`
-    : `pending-${country}-${state}-${city}`;
-
-  useEffect(() => {
-    if (!shouldRenderMap) {
-      setTimeout(() => {
-        setIsReady(false);
-      }, 0);
-      initializationAttemptedRef.current = false;
-      previousCoordsRef.current = "";
-      return;
-    }
-
-    if (coordsKey === previousCoordsRef.current && isReady) {
-      return;
-    }
-
-    if (
-      initializationAttemptedRef.current &&
-      coordsKey === previousCoordsRef.current
-    ) {
-      return;
-    }
-
-    previousCoordsRef.current = coordsKey;
-    initializationAttemptedRef.current = true;
-
-    setTimeout(() => {
-      setMapKey(
-        `map-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
-      );
-      setTimeout(() => {
-        setIsReady(true);
-      }, 0);
-    }, 0);
-  }, [shouldRenderMap, coordsKey, isReady]);
-
-  if (!shouldRenderMap || !isReady) {
-    return null;
-  }
-
-  if (!mapKey) {
-    return null;
-  }
-
   return (
-    <div
-      key={mapKey}
-      className="w-full h-64 md:h-96 rounded-lg overflow-hidden border border-gold/20 shadow-sm bg-white/50"
-      style={{
-        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.05)",
-      }}
-    >
+    <div className="h-60 w-full overflow-hidden rounded-plate border border-gold/20 bg-paper">
       <MapContainer
-        key={mapKey}
         center={displayCenter}
         zoom={displayZoom}
         scrollWheelZoom={false}
-        className="w-full h-full rounded-lg"
+        className="h-full w-full rounded-plate"
         style={{ zIndex: 0 }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          attribution='&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {hasCoordinates && (

@@ -18,23 +18,13 @@ export function PitagoricoResultsView({ result, profile }: Props) {
   return (
     <CalculationThemeProvider theme={theme}>
       <div className="w-full space-y-8">
-        <header className="text-center space-y-2">
-          <h2
-            className={cn(
-              "text-3xl md:text-4xl font-light display-font tracking-wide",
-              theme.textAccentClass
-            )}
-          >
+        <header className="space-y-2 text-center">
+          <h2 className="display-font text-[1.75rem] leading-none tracking-wide text-ink md:text-[2.25rem]">
             Cálculo Pitagórico
           </h2>
-          <p className="text-base text-dark/50 font-light">
+          <p className="text-base text-ink/70">
             Resultado para{" "}
-            <span
-              className={cn(
-                "display-font tracking-wider",
-                theme.textAccentClass
-              )}
-            >
+            <span className={cn("font-medium", theme.textAccentClass)}>
               {profile.fullName}
             </span>
           </p>
@@ -42,7 +32,7 @@ export function PitagoricoResultsView({ result, profile }: Props) {
 
         <CalculationAccordion
           borderClass={theme.borderClass}
-          textAccentClass={theme.textAccentClass}
+          textAccentClass="text-ink"
           items={[
             {
               id: "section1",

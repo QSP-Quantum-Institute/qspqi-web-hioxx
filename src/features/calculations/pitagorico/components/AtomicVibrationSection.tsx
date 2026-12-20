@@ -15,15 +15,11 @@ export function AtomicVibrationSection({
 
   return (
     <div className="space-y-4">
-      <h4 className="text-sm uppercase tracking-widest text-gray-400 font-light text-center md:text-left">
-        Estructura Vibracional Atómica
-      </h4>
-
       <div className="overflow-x-auto">
         <div className="min-w-[320px]">
           <div
             className={cn(
-              "grid gap-px rounded-lg overflow-hidden border",
+              "grid gap-px overflow-hidden rounded-plate border",
               theme.borderClass
             )}
             style={{
@@ -35,7 +31,7 @@ export function AtomicVibrationSection({
               <div
                 key={`header-${row.word}`}
                 className={cn(
-                  "p-3 md:p-4 text-center display-font text-sm md:text-base text-dark/70",
+                  "display-font p-3 text-center text-sm tracking-wide text-ink md:p-4 md:text-base",
                   theme.bgSoftClass
                 )}
               >
@@ -45,8 +41,8 @@ export function AtomicVibrationSection({
 
             <div
               className={cn(
-                "p-3 md:p-4 text-xs md:text-sm text-gray-500 font-light flex items-center",
-                "bg-gray-50/80"
+                "flex items-center p-3 text-xs text-ink/60 md:p-4 md:text-sm",
+                theme.bgSoftClass
               )}
             >
               Letras por palabra
@@ -54,7 +50,7 @@ export function AtomicVibrationSection({
             {words.map((row) => (
               <div
                 key={`count-${row.word}`}
-                className="p-3 md:p-4 text-center tabular-nums text-dark/70 bg-white/60"
+                className="bg-paper p-3 text-center tabular-nums text-ink md:p-4"
               >
                 {row.letterCount}
               </div>
@@ -62,8 +58,8 @@ export function AtomicVibrationSection({
 
             <div
               className={cn(
-                "p-3 md:p-4 text-xs md:text-sm text-gray-500 font-light flex items-center",
-                "bg-gray-50/80"
+                "flex items-center p-3 text-xs text-ink/60 md:p-4 md:text-sm",
+                theme.bgSoftClass
               )}
             >
               Suma por palabra
@@ -72,7 +68,7 @@ export function AtomicVibrationSection({
               <div
                 key={`sum-${row.word}`}
                 className={cn(
-                  "p-3 md:p-4 text-center tabular-nums font-medium bg-white/60",
+                  "bg-paper p-3 text-center font-medium tabular-nums md:p-4",
                   theme.textAccentClass
                 )}
               >
@@ -82,15 +78,16 @@ export function AtomicVibrationSection({
 
             <div
               className={cn(
-                "flex justify-between items-center px-4 py-4 mt-2 rounded-lg border",
+                "col-span-full flex items-center justify-between border-t px-4 py-4",
                 theme.borderClass,
                 theme.bgSoftClass
               )}
+              style={{ gridColumn: "1 / -1" }}
             >
-              <span className="text-sm text-gray-500 font-light">Suma total</span>
+              <span className="text-sm text-ink/70">Suma total</span>
               <span
                 className={cn(
-                  "tabular-nums text-xl md:text-2xl font-medium display-font",
+                  "display-font text-xl font-medium tabular-nums md:text-2xl",
                   theme.textAccentClass
                 )}
               >
