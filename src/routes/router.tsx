@@ -9,6 +9,11 @@ import {
 } from "../features/calculations/core/RouteGuard";
 import { AppRoutes } from "../common/enums";
 
+function routerBasename(): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return base.length > 0 ? base : "/";
+}
+
 export const router = createBrowserRouter([
   {
     path: AppRoutes.HOME,
@@ -44,4 +49,4 @@ export const router = createBrowserRouter([
     path: "*",
     element: <Navigate to={AppRoutes.HOME} replace />,
   },
-]);
+], { basename: routerBasename() });
