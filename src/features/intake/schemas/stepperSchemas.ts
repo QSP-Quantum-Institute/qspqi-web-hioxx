@@ -68,6 +68,8 @@ export const locationSchema = z.object({
   country: z.string().min(1, "El país es requerido"),
   state: z.string().min(1, "El estado/departamento es requerido"),
   city: z.string().min(1, "La ciudad es requerida"),
+  latitude: z.number({ required_error: "La ubicación en el mapa es requerida" }),
+  longitude: z.number({ required_error: "La ubicación en el mapa es requerida" }),
 });
 
 export const stepperDataSchema = z.object({

@@ -36,6 +36,15 @@ export const useHioxxSessionStore = create<HioxxSessionState>()(
         },
 
         setProfileFromStepper: (data) => {
+          if (
+            data.latitude === null ||
+            data.longitude === null ||
+            !Number.isFinite(data.latitude) ||
+            !Number.isFinite(data.longitude)
+          ) {
+            return false;
+          }
+
           const profile: HioxxProfile = {
             fullName: data.fullName,
             birthDate: data.birthDate!,

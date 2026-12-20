@@ -19,8 +19,8 @@ export const hioxxProfileSchema = z
     city: locationSchema.shape.city,
     countryName: z.string().optional(),
     stateName: z.string().optional(),
-    latitude: z.number().nullable(),
-    longitude: z.number().nullable(),
+    latitude: locationSchema.shape.latitude,
+    longitude: locationSchema.shape.longitude,
   })
   .refine(
     (data) => {

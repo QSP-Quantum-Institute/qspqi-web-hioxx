@@ -53,14 +53,22 @@ export const INTAKE_STEPS: IntakeStepConfig[] = [
         country: data.country,
         state: data.state,
         city: data.city,
+        latitude: data.latitude,
+        longitude: data.longitude,
       }),
     canProceed: (data, errors) =>
       data.country !== null &&
       data.state !== null &&
       data.city !== null &&
+      data.latitude !== null &&
+      data.longitude !== null &&
+      Number.isFinite(data.latitude) &&
+      Number.isFinite(data.longitude) &&
       !errors.country &&
       !errors.state &&
-      !errors.city,
+      !errors.city &&
+      !errors.latitude &&
+      !errors.longitude,
   },
   {
     id: "bloodtype",

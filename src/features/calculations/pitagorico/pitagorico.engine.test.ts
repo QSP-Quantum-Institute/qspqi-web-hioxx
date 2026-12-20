@@ -10,8 +10,8 @@ const canonicalProfile: HioxxProfile = {
   country: "CO",
   state: "DC",
   city: "Bogota",
-  latitude: null,
-  longitude: null,
+  latitude: 4.711,
+  longitude: -74.0721,
 };
 
 describe("calculatePitagorico", () => {
