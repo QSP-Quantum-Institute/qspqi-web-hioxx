@@ -31,6 +31,14 @@ describe("INTAKE_STEPS order", () => {
   });
 });
 
+describe("INTAKE_STEPS bloodtype", () => {
+  it("uses RH-oriented label and description", () => {
+    const blood = INTAKE_STEPS.find((s) => s.id === "bloodtype")!;
+    expect(blood.label).toBe("RH");
+    expect(blood.description).toBe("Selecciona tu RH");
+  });
+});
+
 describe("INTAKE_STEPS location", () => {
   const location = () => INTAKE_STEPS.find((s) => s.id === "location")!;
 

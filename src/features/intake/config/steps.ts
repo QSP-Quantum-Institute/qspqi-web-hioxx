@@ -73,7 +73,7 @@ export const INTAKE_STEPS: IntakeStepConfig[] = [
   {
     id: "bloodtype",
     label: "RH",
-    description: "Selecciona tu tipo de sangre",
+    description: "Selecciona tu RH",
     validate: (data) => {
       const bloodResult = bloodTypeSchema.safeParse(data.bloodType);
       if (!bloodResult.success) return bloodResult;

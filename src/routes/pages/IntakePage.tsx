@@ -40,7 +40,7 @@ const steps: StepperStep[] = [
   {
     id: "bloodtype",
     label: "RH",
-    description: "Selecciona tu tipo de sangre",
+    description: "Selecciona tu RH",
     component: BloodTypeStep,
   },
 ];

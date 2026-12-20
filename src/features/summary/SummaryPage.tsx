@@ -72,7 +72,7 @@ export function SummaryPage() {
           <SummaryField label="Hora de nacimiento" value={profile.birthTime ?? ""} />
           <SummaryField label="Lugar de nacimiento" value={locationDisplay} />
           <SummaryField label="Coordenadas" value={coordsDisplay} />
-          <SummaryField label="Tipo de sangre" value={bloodDisplay} />
+          <SummaryField label="RH" value={bloodDisplay} />
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">

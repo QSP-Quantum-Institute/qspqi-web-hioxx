@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useStepperStore } from "../store/stepperStore";
 import { StepTitle } from "../../../components/ui/StepTitle";
@@ -7,6 +7,9 @@ import { LocationMap } from "../../../components/ui/LocationMap";
 import { CoordinatesDisplay } from "../../../components/ui/CoordinatesDisplay";
 import { ErrorBoundary } from "../../../components/common/ErrorBoundary";
 import { geocodeCity } from "../../../services/geocoding";
+
+const GEOCODE_FAIL_COPY =
+  "No se pudo ubicar la ciudad. Haz clic en el mapa para colocar el pin, o vuelve a elegir la ciudad.";
 
 export function LocationStep() {
   const { data, updateData, errors, setError } = useStepperStore();
@@ -22,37 +25,51 @@ export function LocationStep() {
   const [isGeocoding, setIsGeocoding] = useState(false);
   const [geocodingError, setGeocodingError] = useState<string | null>(null);
 
-  const isLocationComplete = localCountry && localState && localCity;
+  const geocodeRequestIdRef = useRef(0);
+  const userPinActiveRef = useRef(false);
+
+  const isLocationComplete = Boolean(localCountry && localState && localCity);
 
   useEffect(() => {
-    if (isLocationComplete && !isGeocoding) {
-      setTimeout(() => {
-        setIsGeocoding(true);
-        setGeocodingError(null);
-      }, 0);
-
-      geocodeCity(
-        localCity!,
-        localStateName || localState!,
-        localCountryName || localCountry!
-      )
-        .then((result) => {
-          updateData("latitude", result.lat);
-          updateData("longitude", result.lon);
-          setTimeout(() => setIsGeocoding(false), 0);
-        })
-        .catch((error) => {
-          console.error("Geocoding failed:", error);
-          setTimeout(() => {
-            updateData("latitude", null);
-            updateData("longitude", null);
-            setGeocodingError(
-              "No se pudo ubicar la ciudad. Arrastra el pin o vuelve a elegir la ciudad."
-            );
-            setIsGeocoding(false);
-          }, 0);
-        });
+    if (!isLocationComplete || userPinActiveRef.current) {
+      return;
     }
+
+    const city = localCity!;
+    const state = localStateName || localState!;
+    const country = localCountryName || localCountry!;
+
+    let cancelled = false;
+    const requestId = ++geocodeRequestIdRef.current;
+
+    setIsGeocoding(true);
+    setGeocodingError(null);
+
+    geocodeCity(city, state, country)
+      .then((result) => {
+        if (cancelled || requestId !== geocodeRequestIdRef.current) {
+          return;
+        }
+        if (userPinActiveRef.current) {
+          setIsGeocoding(false);
+          return;
+        }
+        updateData("latitude", result.lat);
+        updateData("longitude", result.lon);
+        setIsGeocoding(false);
+      })
+      .catch((error) => {
+        if (cancelled || requestId !== geocodeRequestIdRef.current) {
+          return;
+        }
+        console.error("Geocoding failed:", error);
+        setGeocodingError(GEOCODE_FAIL_COPY);
+        setIsGeocoding(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [
     isLocationComplete,
     localCountry,
@@ -60,11 +77,11 @@ export function LocationStep() {
     localCity,
     localCountryName,
     localStateName,
-    isGeocoding,
     updateData,
   ]);
 
   const resetCoordinates = () => {
+    userPinActiveRef.current = false;
     updateData("latitude", null);
     updateData("longitude", null);
   };
@@ -154,6 +171,7 @@ export function LocationStep() {
                 country={localCountryName || localCountry}
                 state={localStateName || localState}
                 onPositionChange={(lat, lon) => {
+                  userPinActiveRef.current = true;
                   updateData("latitude", lat);
                   updateData("longitude", lon);
                   setGeocodingError(null);

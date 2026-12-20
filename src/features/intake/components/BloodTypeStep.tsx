@@ -76,7 +76,7 @@ export function BloodTypeStep() {
               value: type,
               label: type,
             }))}
-            placeholder="Tipo de sangre"
+            placeholder="Selecciona tu RH"
             error={!!errors.bloodType}
             searchable={true}
           />
