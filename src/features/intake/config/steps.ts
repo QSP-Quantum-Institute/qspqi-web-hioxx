@@ -26,7 +26,7 @@ export const INTAKE_STEPS: IntakeStepConfig[] = [
     description: "Ingresa tu nombre completo",
     validate: (data) => fullNameSchema.safeParse(data.fullName),
     canProceed: (data, errors) =>
-      data.fullName.trim().length > 0 && !errors.fullName,
+      fullNameSchema.safeParse(data.fullName).success && !errors.fullName,
   },
   {
     id: "birthdate",
