@@ -44,6 +44,8 @@ export function LocationStep() {
         .catch((error) => {
           console.error("Geocoding failed:", error);
           setTimeout(() => {
+            updateData("latitude", null);
+            updateData("longitude", null);
             setGeocodingError(
               "No se pudo ubicar la ciudad. Arrastra el pin o vuelve a elegir la ciudad."
             );

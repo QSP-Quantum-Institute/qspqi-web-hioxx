@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -22,6 +28,10 @@ L.Icon.Default.mergeOptions({
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
 });
 
+const WORLD_CENTER: [number, number] = [20, 0];
+const WORLD_ZOOM = 2;
+const DETAIL_ZOOM = 13;
+
 interface LocationMapProps {
   latitude: number | null;
   longitude: number | null;
@@ -42,10 +52,23 @@ function MapUpdater({
 
   useEffect(() => {
     if (latitude !== null && longitude !== null) {
-      map.setView([latitude, longitude], 13);
+      map.setView([latitude, longitude], DETAIL_ZOOM);
     }
   }, [latitude, longitude, map]);
 
+  return null;
+}
+
+function MapClickHandler({
+  onPositionChange,
+}: {
+  onPositionChange: (lat: number, lon: number) => void;
+}) {
+  useMapEvents({
+    click(event) {
+      onPositionChange(event.latlng.lat, event.latlng.lng);
+    },
+  });
   return null;
 }
 
@@ -62,20 +85,21 @@ export function LocationMap({
   const previousCoordsRef = useRef<string>("");
   const initializationAttemptedRef = useRef(false);
 
-  // Only render map if all location data is available
-  const shouldRenderMap =
-    country !== null &&
-    state !== null &&
-    city !== null &&
-    latitude !== null &&
-    longitude !== null;
+  const hasLocationSelection =
+    country != null && state != null && city != null;
+  const hasCoordinates = latitude !== null && longitude !== null;
 
-  // Create a unique key based on coordinates
-  const coordsKey = shouldRenderMap
+  const shouldRenderMap = hasLocationSelection;
+
+  const displayCenter: [number, number] = hasCoordinates
+    ? [latitude!, longitude!]
+    : WORLD_CENTER;
+  const displayZoom = hasCoordinates ? DETAIL_ZOOM : WORLD_ZOOM;
+
+  const coordsKey = hasCoordinates
     ? `${latitude!.toFixed(4)}-${longitude!.toFixed(4)}`
-    : "";
+    : `pending-${country}-${state}-${city}`;
 
-  // Handle map initialization
   useEffect(() => {
     if (!shouldRenderMap) {
       setTimeout(() => {
@@ -86,29 +110,30 @@ export function LocationMap({
       return;
     }
 
-    // Only initialize if coordinates changed
     if (coordsKey === previousCoordsRef.current && isReady) {
       return;
     }
 
-    // Prevent multiple initialization attempts
-    if (initializationAttemptedRef.current && coordsKey === previousCoordsRef.current) {
+    if (
+      initializationAttemptedRef.current &&
+      coordsKey === previousCoordsRef.current
+    ) {
       return;
     }
 
     previousCoordsRef.current = coordsKey;
     initializationAttemptedRef.current = true;
 
-    // Generate new key and mark as ready
     setTimeout(() => {
-      setMapKey(`map-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`);
+      setMapKey(
+        `map-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
+      );
       setTimeout(() => {
         setIsReady(true);
       }, 0);
     }, 0);
   }, [shouldRenderMap, coordsKey, isReady]);
 
-  // Don't render if location is incomplete
   if (!shouldRenderMap || !isReady) {
     return null;
   }
@@ -127,8 +152,8 @@ export function LocationMap({
     >
       <MapContainer
         key={mapKey}
-        center={[latitude!, longitude!]}
-        zoom={13}
+        center={displayCenter}
+        zoom={displayZoom}
         scrollWheelZoom={false}
         className="w-full h-full rounded-lg"
         style={{ zIndex: 0 }}
@@ -137,20 +162,25 @@ export function LocationMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <Marker
-          position={[latitude!, longitude!]}
-          draggable={onPositionChange !== undefined}
-          eventHandlers={
-            onPositionChange
-              ? {
-                  dragend: (event) => {
-                    const latlng = event.target.getLatLng();
-                    onPositionChange(latlng.lat, latlng.lng);
-                  },
-                }
-              : undefined
-          }
-        />
+        {hasCoordinates && (
+          <Marker
+            position={[latitude!, longitude!]}
+            draggable={onPositionChange !== undefined}
+            eventHandlers={
+              onPositionChange
+                ? {
+                    dragend: (event) => {
+                      const latlng = event.target.getLatLng();
+                      onPositionChange(latlng.lat, latlng.lng);
+                    },
+                  }
+                : undefined
+            }
+          />
+        )}
+        {onPositionChange && (
+          <MapClickHandler onPositionChange={onPositionChange} />
+        )}
         <MapUpdater latitude={latitude} longitude={longitude} />
       </MapContainer>
     </div>
