@@ -1,0 +1,63 @@
+name: CI and GitHub Pages
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_HIOXX_JWT_SECRET: ${{ secrets.HIOXX_JWT_SECRET }}
+          VITE_ALLOWED_PARENT_ORIGIN: ${{ vars.VITE_ALLOWED_PARENT_ORIGIN }}
+        run: |
+          if [ -z "$VITE_ALLOWED_PARENT_ORIGIN" ]; then
+            export VITE_ALLOWED_PARENT_ORIGIN="https://qsp-quantum-institute.github.io"
+          fi
+          if [ -z "$VITE_HIOXX_JWT_SECRET" ]; then
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              export VITE_HIOXX_JWT_SECRET="ci-placeholder-not-for-production"
+            else
+              echo "Missing repo secret HIOXX_JWT_SECRET"
+              exit 1
+            fi
+          fi
+          npm run build
+      - name: SPA fallback for GitHub Pages
+        run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

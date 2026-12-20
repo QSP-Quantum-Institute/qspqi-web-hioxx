@@ -4,7 +4,8 @@ Calculadora del QSP Quantum Institute. No es aritmética genérica. Ejecuta mód
 
 ## Audiencia
 
-- Ahora: visitante público que se calcula a sí mismo.
+- Ahora: visitante público que se calcula a sí mismo, solo dentro del iframe del portal (`/hioxx`).
+- Visita directa al dominio de HIOXX: pantalla en blanco (sin captura ni resultados).
 - Después: modo coach / lista (Excel MODO=2). No implementar en olas 0–2.
 
 ## Flujo
@@ -43,6 +44,10 @@ Homólogo ciclo 1–9 (Excel `Letras10`). Dígitos = identidad. Espacio no suma.
 S1: grilla letra/número por palabra. S2: letras por palabra, suma por palabra, suma total sin reducir.
 
 Caso: `JULIO ERNESTO ARIAS BECERRA` → 5/7/5/7, 22/33/21/34, total 110.
+
+## Acceso (iframe)
+
+El portal firma un JWT HS256 de 5 minutos (`iss=qspqi-web-main`, `aud=qspqi-web-hioxx`, origen del padre). HIOXX lo verifica y exige `window.parent !== window`. El token llega por `postMessage` (o un hash `#hioxx_token=` que se borra al instante). El secreto HMAC se inyecta en build (`VITE_HIOXX_JWT_SECRET`); en un SPA estático queda en el bundle.
 
 ## Fuera de esta versión
 
