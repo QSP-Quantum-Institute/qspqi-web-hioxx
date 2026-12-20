@@ -8,11 +8,12 @@ description: Guides development of the HIOXX calculator — modular calculations
 ## Workflow
 
 1. Read `AGENTS.md` for project map
-2. Read `docs/specs/BUSINESS.md` for business rules
+2. Read `docs/PRODUCT.md` for business rules
 3. If working on a specific calculation, read `docs/specs/calculations/{type}.md`
 4. Read `docs/specs/TECHNICAL-ARCHITECTURE.md` for technical patterns
-5. Implement following the module pattern below
-6. Update the relevant spec MD when business logic is implemented
+5. Read `docs/DESIGN.md` when changing UI
+6. Implement following the module pattern below
+7. Update the relevant spec MD when business logic is implemented
 
 ## Module Pattern
 
@@ -25,15 +26,14 @@ src/features/calculations/{name}/
 
 ## Key Rules
 
-- **Never assume** — ask questions when spec is incomplete (see `hioxx-agent-discipline.mdc`)
-- **No `any`** — strict typing (see `hioxx-typescript-standards.mdc`)
+- **No `any`** — strict typing
 - Business logic ONLY in `*.engine.ts`
 - Never couple calculation modules to each other
 - Register all modules in `core/registry.ts`
 - UI text in Spanish
 - Validate with Zod schemas in `features/intake/schemas/`
 - Letter homolog maps: configurable per calculation type in `*.homolog.ts`
-- Design themes: `docs/specs/DESIGN-SYSTEM.md` + `calculationThemes.ts`
+- Design themes: `docs/DESIGN.md` + `calculationThemes.ts`
 
 ## Current Status
 

@@ -26,6 +26,11 @@ import { pitagoricoModule } from "../pitagorico/pitagorico.module";
 import { calculatePitagorico } from "../pitagorico/pitagorico.engine";
 ```
 
+## Docs
+
+- Producto y flujo: `docs/PRODUCT.md`
+- UI: `docs/DESIGN.md`
+
 ## Adding a new calculation
 
 1. Create spec in `docs/specs/calculations/{name}.md`

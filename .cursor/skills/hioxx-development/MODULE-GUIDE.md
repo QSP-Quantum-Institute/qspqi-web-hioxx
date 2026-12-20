@@ -13,7 +13,7 @@
 - [ ] 8. Cambiar status a "active" en el module
 - [ ] 9. Agregar tests unitarios del engine
 - [ ] 10. Actualizar spec con lógica implementada
-- [ ] 11. Actualizar matriz en docs/specs/BUSINESS.md si aplica
+- [ ] 11. Actualizar `docs/PRODUCT.md` si cambia el alcance del producto
 ```
 
 ## Template: engine
@@ -90,5 +90,5 @@ Utils compartidos en `calculations/core/letterHomolog.utils.ts`.
 
 - Usar `CalculationAccordion` para secciones expandibles
 - Componentes de sección en `{modulo}/components/`
-- Tema via `calculationThemes.ts` + `DESIGN-SYSTEM.md`
+- Tema via `calculationThemes.ts` + `docs/DESIGN.md`
 - Contenedor resultados: `max-w-5xl`
