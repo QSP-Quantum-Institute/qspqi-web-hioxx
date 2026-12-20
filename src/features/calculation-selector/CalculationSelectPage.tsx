@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useHioxxSessionStore } from "../../stores/hioxxSessionStore";
 import { getAllModules } from "../calculations/core/registry";
 import { AppRoutes } from "../../common/enums";
@@ -18,70 +17,54 @@ export function CalculationSelectPage() {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-4"
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(244,232,193,0.35) 50%, rgba(230,242,255,0.35) 100%)",
-      }}
-    >
-      <div className="w-full max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h1 className="text-3xl md:text-4xl text-center text-dark/80 font-light step-title-font mb-2">
-            Tipo de cálculo
-          </h1>
-          <p className="text-center text-gray-400 font-light mb-10">
-            Selecciona el tipo de cálculo que deseas realizar
-          </p>
+    <div className="h-full min-h-0 overflow-y-auto bg-dark p-4 text-paper">
+      <div className="mx-auto w-full max-w-3xl py-6">
+        <h1 className="mb-2 text-center text-xl md:text-2xl font-medium text-paper">
+          Tipo de cálculo
+        </h1>
+        <p className="mb-8 text-center text-paper/60">
+          Selecciona el tipo de cálculo que deseas realizar
+        </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {modules.map((mod, index) => {
-              const isActive = mod.status === "active";
-              return (
-                <motion.button
-                  key={mod.type}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  onClick={() => handleSelect(mod.type, mod.status)}
-                  disabled={!isActive}
-                  className={cn(
-                    "relative p-6 rounded-xl text-left transition-all duration-300",
-                    "border",
-                    isActive
-                      ? "bg-white/60 border-gold/30 hover:bg-gold/5 hover:border-gold/50 cursor-pointer"
-                      : "bg-gray-50/50 border-gray-200/30 cursor-not-allowed opacity-60"
-                  )}
-                >
-                  {!isActive && (
-                    <span className="absolute top-3 right-3 text-xs px-2 py-1 rounded-full bg-gray-200/50 text-gray-500 font-light">
-                      Próximamente
-                    </span>
-                  )}
-                  <h3 className="text-lg text-dark/70 font-light mb-2">
-                    {mod.label}
-                  </h3>
-                  <p className="text-sm text-gray-400 font-light">
-                    {mod.description}
-                  </p>
-                </motion.button>
-              );
-            })}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {modules.map((mod) => {
+            const isActive = mod.status === "active";
+            return (
+              <button
+                key={mod.type}
+                type="button"
+                onClick={() => handleSelect(mod.type, mod.status)}
+                disabled={!isActive}
+                className={cn(
+                  "relative p-5 rounded-xl text-left transition-colors duration-200",
+                  "border",
+                  isActive
+                    ? "bg-ink border-gold/30 hover:border-gold/60 cursor-pointer"
+                    : "bg-dark-50 border-dark-200 cursor-not-allowed opacity-60"
+                )}
+              >
+                {!isActive && (
+                  <span className="absolute top-3 right-3 text-xs px-2 py-1 rounded-full bg-dark-100 text-paper/60">
+                    Próximamente
+                  </span>
+                )}
+                <h3 className="mb-2 text-lg text-paper">{mod.label}</h3>
+                <p className="text-sm text-paper/60">{mod.description}</p>
+              </button>
+            );
+          })}
+        </div>
 
-          <div className="mt-8 text-center">
-            <button
-              onClick={() => navigate(AppRoutes.SUMMARY)}
-              className="text-sm text-gray-400 hover:text-gray-600 font-light transition-colors cursor-pointer"
-            >
-              Volver al resumen
-            </button>
-          </div>
-        </motion.div>
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => navigate(AppRoutes.SUMMARY)}
+            aria-label="Atrás"
+            className="text-sm text-paper/60 hover:text-gold transition-colors cursor-pointer"
+          >
+            Volver al resumen
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+import type { KeyboardEvent } from "react";
 import { useStepperStore } from "../store/stepperStore";
 import { INTAKE_STEPS } from "../config/steps";
 import { StepContent } from "./StepContent";
@@ -34,80 +34,84 @@ export function StepperContainer({ steps, onComplete }: StepperContainerProps) {
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyPress = (e: KeyboardEvent) => {
     if (e.key === "Enter" && canGoNext()) {
       handleNext();
     }
   };
 
+  const nextEnabled = canGoNext();
+
   return (
     <div
-      className="min-h-screen flex items-center justify-center p-4"
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(244,232,193,0.35) 50%, rgba(230,242,255,0.35) 100%)",
-      }}
+      className="flex h-full min-h-0 flex-col bg-dark"
       onKeyDown={handleKeyPress}
     >
-      <div className="w-full max-w-4xl relative">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentStep}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="flex flex-col items-center"
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5">
+        <div className="mx-auto w-full max-w-4xl">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStep}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeInOut" }}
+              className="flex flex-col items-center"
+            >
+              <StepContent stepIndex={currentStep} currentStep={currentStep}>
+                {(() => {
+                  const CurrentStepComponent = steps[currentStep].component;
+                  return <CurrentStepComponent />;
+                })()}
+              </StepContent>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <footer className="sticky bottom-0 z-20 shrink-0 border-t border-dark-100 bg-dark px-4 py-3">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
+          <p
+            className="display-font text-sm tracking-wide text-gold"
+            aria-live="polite"
           >
-            <StepContent stepIndex={currentStep} currentStep={currentStep}>
-              {(() => {
-                const CurrentStepComponent = steps[currentStep].component;
-                return <CurrentStepComponent />;
-              })()}
-            </StepContent>
-
-            <div className="mt-8 flex items-center gap-4">
-              {currentStep > 0 && (
-                <motion.button
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                  onClick={previousStep}
-                  className={cn(
-                    "flex items-center justify-center",
-                    "w-12 h-12",
-                    "rounded-full",
-                    "bg-gray-200/50 hover:bg-gray-300/50 text-gray-600",
-                    "transition-all duration-300",
-                    "cursor-pointer"
-                  )}
-                >
-                  <ArrowLeft className="w-5 h-5" />
-                </motion.button>
-              )}
-
-              <motion.button
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: canGoNext() ? 1 : 0.3 }}
-                transition={{ delay: 0.2 }}
-                onClick={handleNext}
-                disabled={!canGoNext()}
+            {currentStep + 1} / {steps.length}
+          </p>
+          <div className="flex items-center gap-3">
+            {currentStep > 0 && (
+              <button
+                type="button"
+                onClick={previousStep}
+                aria-label="Atrás"
                 className={cn(
-                  "flex items-center justify-center",
-                  "w-12 h-12",
-                  "rounded-full",
-                  "transition-all duration-300",
-                  canGoNext()
-                    ? "bg-gold/20 hover:bg-gold/30 text-gold cursor-pointer"
-                    : "bg-gray-200/50 text-gray-400 cursor-not-allowed"
+                  "rounded-md px-4 py-2 text-sm font-medium",
+                  "border border-dark-200 text-paper",
+                  "hover:border-gold/40 hover:text-gold",
+                  "transition-colors duration-200",
+                  "cursor-pointer"
                 )}
               >
-                <ArrowRight className="w-5 h-5" />
-              </motion.button>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
+                Atrás
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={!nextEnabled}
+              aria-label="Continuar"
+              className={cn(
+                "rounded-md px-4 py-2 text-sm font-medium",
+                "transition-colors duration-200",
+                nextEnabled
+                  ? "bg-gold text-dark hover:bg-gold-50 cursor-pointer"
+                  : "bg-dark-100 text-paper/40 cursor-not-allowed"
+              )}
+            >
+              Continuar
+            </button>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

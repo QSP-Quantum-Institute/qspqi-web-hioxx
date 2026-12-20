@@ -5,11 +5,11 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      fontFamily: {
-        display: ['"Cormorant Garamond"', "Georgia", "serif"],
-        sans: ['"DM Sans"', "system-ui", "sans-serif"],
-      },
       colors: COLORS,
+      fontFamily: {
+        sans: ['"Source Sans 3"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Bebas", "Impact", "sans-serif"],
+      },
     },
   },
   plugins: [],

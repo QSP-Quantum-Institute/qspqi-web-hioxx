@@ -48,7 +48,7 @@ export function CalculationAccordion({
           <div
             key={item.id}
             className={cn(
-              "rounded-xl border overflow-hidden bg-white/50 backdrop-blur-sm",
+              "rounded-xl border overflow-hidden bg-ink",
               borderClass,
               item.disabled && "opacity-50"
             )}
@@ -60,14 +60,14 @@ export function CalculationAccordion({
               className={cn(
                 "w-full flex items-center justify-between px-5 py-4 text-left",
                 "transition-colors duration-200",
-                !item.disabled && "cursor-pointer hover:bg-white/40",
+                !item.disabled && "cursor-pointer hover:bg-dark-50",
                 item.disabled && "cursor-not-allowed"
               )}
             >
               <span
                 className={cn(
-                  "text-lg font-light display-font tracking-wide",
-                  item.disabled ? "text-gray-400" : textAccentClass
+                  "text-lg display-font tracking-wide",
+                  item.disabled ? "text-paper/40" : textAccentClass
                 )}
               >
                 {item.title}
@@ -77,7 +77,7 @@ export function CalculationAccordion({
                   animate={{ rotate: isOpen ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <ChevronDown className="w-5 h-5 text-gray-400" />
+                  <ChevronDown className="w-5 h-5 text-paper/50" />
                 </motion.span>
               )}
             </button>
@@ -88,10 +88,10 @@ export function CalculationAccordion({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  transition={{ duration: 0.2, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 pb-5 pt-1 border-t border-gray-100/80">
+                  <div className="px-5 pb-5 pt-1 border-t border-dark-200">
                     {item.content}
                   </div>
                 </motion.div>

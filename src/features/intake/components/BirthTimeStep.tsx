@@ -49,7 +49,7 @@ export function BirthTimeStep() {
 
   return (
     <div className="w-full">
-      <StepTitle color="green">¿A qué hora naciste?</StepTitle>
+      <StepTitle>¿A qué hora naciste?</StepTitle>
 
       <div className="flex items-center justify-center gap-4 md:gap-8">
         <div className="flex-1 max-w-[140px]">
@@ -62,7 +62,7 @@ export function BirthTimeStep() {
           />
         </div>
 
-        <span className="text-3xl text-dark/40">:</span>
+        <span className="text-2xl text-paper/50">:</span>
 
         <div className="flex-1 max-w-[140px]">
           <Select
@@ -79,7 +79,7 @@ export function BirthTimeStep() {
         <motion.p
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-sm text-red-200/70 text-center"
+          className="mt-4 text-sm text-red text-center"
         >
           {errors.birthTime}
         </motion.p>

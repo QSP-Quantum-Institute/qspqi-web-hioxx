@@ -65,7 +65,7 @@ export function BloodTypeStep() {
 
   return (
     <div className="w-full">
-      <StepTitle color="red">¿Cuál es tu RH?</StepTitle>
+      <StepTitle>¿Cuál es tu RH?</StepTitle>
 
       <div className="flex flex-col items-center gap-6">
         <div className="w-full max-w-[200px]">
@@ -97,10 +97,10 @@ export function BloodTypeStep() {
                 "w-full px-0 py-3 text-center text-lg",
                 "bg-transparent border-0 border-b-2",
                 "focus:outline-none transition-all duration-300",
-                "placeholder:text-gray-300",
+                "placeholder:text-paper/35 text-paper",
                 errors.bloodTypeOther
-                  ? "border-red-200/50 text-red-200"
-                  : "border-gray-200/50 text-dark/70 focus:border-red/50"
+                  ? "border-red/50"
+                  : "border-dark-200 focus:border-gold/50"
               )}
             />
           </motion.div>
@@ -111,7 +111,7 @@ export function BloodTypeStep() {
         <motion.p
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-sm text-red-200/70 text-center"
+          className="mt-4 text-sm text-red text-center"
         >
           {errors.bloodType}
         </motion.p>
@@ -121,7 +121,7 @@ export function BloodTypeStep() {
         <motion.p
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-sm text-red-200/70 text-center"
+          className="mt-4 text-sm text-red text-center"
         >
           {errors.bloodTypeOther}
         </motion.p>

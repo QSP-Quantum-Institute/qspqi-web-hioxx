@@ -21,20 +21,15 @@ export function PitagoricoResultsView({ result, profile }: Props) {
         <header className="text-center space-y-2">
           <h2
             className={cn(
-              "text-3xl md:text-4xl font-light display-font tracking-wide",
+              "text-xl md:text-2xl display-font tracking-wide",
               theme.textAccentClass
             )}
           >
             Cálculo Pitagórico
           </h2>
-          <p className="text-base text-dark/50 font-light">
+          <p className="text-base text-paper/70">
             Resultado para{" "}
-            <span
-              className={cn(
-                "display-font tracking-wider",
-                theme.textAccentClass
-              )}
-            >
+            <span className={cn("font-medium", theme.textAccentClass)}>
               {profile.fullName}
             </span>
           </p>

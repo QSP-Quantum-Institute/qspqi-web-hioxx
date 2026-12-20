@@ -58,7 +58,7 @@ export function IntakePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="h-full min-h-0 bg-dark">
       <StepperContainer steps={steps} onComplete={handleComplete} />
     </div>
   );

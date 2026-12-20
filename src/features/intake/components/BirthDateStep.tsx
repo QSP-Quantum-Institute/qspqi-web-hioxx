@@ -30,9 +30,7 @@ export function BirthDateStep() {
 
   return (
     <div className="w-full">
-      <StepTitle color="lightBlue">
-        ¿Cuál es tu fecha de nacimiento?
-      </StepTitle>
+      <StepTitle>¿Cuál es tu fecha de nacimiento?</StepTitle>
 
       <DatePicker
         value={localValue}

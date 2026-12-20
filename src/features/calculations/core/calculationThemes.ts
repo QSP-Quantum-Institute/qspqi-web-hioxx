@@ -25,12 +25,12 @@ export const CALCULATION_THEMES: Record<CalculationType, CalculationTheme> = {
   "estudio-cuantico": {
     id: "estudio-cuantico",
     label: "Estudio Cuántico",
-    primaryClass: "text-lightBlue",
-    bgSoftClass: "bg-lightBlue/5",
-    borderClass: "border-lightBlue/25",
-    textAccentClass: "text-lightBlue",
-    hoverBgClass: "hover:bg-lightBlue/10",
-    gradientFrom: "from-lightBlue/10",
+    primaryClass: "text-gold",
+    bgSoftClass: "bg-gold/5",
+    borderClass: "border-gold/25",
+    textAccentClass: "text-gold",
+    hoverBgClass: "hover:bg-gold/10",
+    gradientFrom: "from-gold/10",
   },
   hebreo: {
     id: "hebreo",

@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useHioxxSessionStore } from "../../stores/hioxxSessionStore";
 import { useStepperStore } from "../../features/intake/store/stepperStore";
 import { getModule } from "../../features/calculations/core/registry";
@@ -39,44 +38,36 @@ export function ResultsPage() {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-4"
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(244,232,193,0.35) 50%, rgba(230,242,255,0.35) 100%)",
-      }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-5xl"
-      >
+    <div className="h-full min-h-0 overflow-y-auto bg-dark p-4 text-paper">
+      <div className="mx-auto w-full max-w-5xl py-6">
         <ResultsView result={result} profile={profile as HioxxProfile} />
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
+            type="button"
             onClick={handleNewCalculation}
             className={cn(
-              "px-8 py-3 rounded-full text-sm font-light",
-              "border border-gray-200/50 text-gray-500",
-              "hover:bg-gray-50 transition-all duration-300 cursor-pointer"
+              "rounded-md px-4 py-2 text-sm font-medium",
+              "border border-dark-200 text-paper",
+              "hover:border-gold/40 hover:text-gold",
+              "transition-colors duration-200 cursor-pointer"
             )}
           >
             Nuevo cálculo
           </button>
           <button
+            type="button"
             onClick={handleRestart}
             className={cn(
-              "px-8 py-3 rounded-full text-sm font-light",
-              "bg-gold/20 hover:bg-gold/30 text-gold",
-              "transition-all duration-300 cursor-pointer"
+              "rounded-md px-4 py-2 text-sm font-medium",
+              "bg-gold text-dark hover:bg-gold-50",
+              "transition-colors duration-200 cursor-pointer"
             )}
           >
             Reiniciar
           </button>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

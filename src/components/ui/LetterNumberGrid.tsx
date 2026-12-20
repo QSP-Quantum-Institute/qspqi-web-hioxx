@@ -25,7 +25,7 @@ export function LetterNumberGrid({
           borderClass
         )}
       >
-        <p className="display-font text-2xl md:text-3xl text-dark/80 tracking-widest">
+        <p className="text-lg md:text-xl text-paper tracking-wide font-medium">
           {fullName}
         </p>
       </div>
@@ -41,7 +41,7 @@ export function LetterNumberGrid({
                       key={`${word}-letter-${idx}`}
                       className="flex flex-col items-center min-w-[1.5rem] md:min-w-[2rem]"
                     >
-                      <span className="display-font text-lg md:text-xl text-dark/70 tracking-wider">
+                      <span className="display-font text-lg md:text-xl text-paper tracking-wider">
                         {cell.character}
                       </span>
                     </div>
