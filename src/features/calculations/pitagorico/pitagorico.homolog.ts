@@ -1,9 +1,8 @@
 import type { LetterHomologMap } from "../core/letterHomolog.types";
 
 /**
- * Pitagorean letter-to-number mapping (cycle 1-9).
- * Digits 0-9: identity mapping until business confirms otherwise.
- * [PENDIENTE — confirmar homólogos 0-9 con negocio]
+ * Pythagorean letter-to-number map (cycle 1-9).
+ * Digits 0-9 keep their face value (product decision).
  */
 export const PITAGORICO_HOMOLOG_MAP = {
   A: 1,

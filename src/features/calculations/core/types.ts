@@ -25,8 +25,8 @@ export interface HioxxProfile {
   city: string;
   countryName?: string;
   stateName?: string;
-  latitude: number | null;
-  longitude: number | null;
+  latitude: number;
+  longitude: number;
 }
 
 export interface CalculationModule<TOutput = unknown> {

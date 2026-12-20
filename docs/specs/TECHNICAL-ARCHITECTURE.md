@@ -6,7 +6,7 @@
 2. **Separación de responsabilidades:** Engine (lógica pura) → Module (integración) → ResultsView (UI).
 3. **Registry pattern:** Un solo punto de registro para todos los módulos.
 4. **Frontend-only:** Cálculos como funciones puras en el cliente.
-5. **Spec-driven:** La lógica de negocio se documenta en `docs/specs/` antes de implementarse.
+5. **Spec-driven:** Producto en `docs/PRODUCT.md`; reglas por motor en `docs/specs/calculations/{tipo}.md`.
 
 ## Estructura de carpetas
 
@@ -143,7 +143,7 @@ Cada tipo de cálculo define su tabla en `{nombre}.homolog.ts`. Utils compartido
 | `core/letterHomolog.utils.ts` | `parseNameWords`, `mapCharacter`, `buildLetterBreakdown` |
 | `{modulo}/{modulo}.homolog.ts` | Mapa específico del cálculo |
 
-Los dígitos 0-9 son configurables por tipo. Valores no confirmados: marcar `[PENDIENTE]` en spec.
+Los dígitos 0-9 son configurables por tipo. En pitagórico: identidad (ver `pitagorico.md`).
 
 ## Temas y UI de resultados
 
@@ -153,7 +153,7 @@ Los dígitos 0-9 son configurables por tipo. Valores no confirmados: marcar `[PE
 | `components/ui/CalculationAccordion.tsx` | Secciones expandibles |
 | `components/ui/LetterNumberGrid.tsx` | Grid letra/número |
 
-Ver `docs/specs/DESIGN-SYSTEM.md`.
+Ver `docs/DESIGN.md`.
 
 ## Dependencias clave
 

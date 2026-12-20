@@ -1,49 +1,53 @@
 # Cálculo Pitagórico
 
-## Estado: active (Secciones 1 y 2 implementadas; extensible)
+## Estado: active (S1–S2)
 
 ## Descripción
 
-Cálculo basado en numerología pitagórica. Parte del nombre completo y define fundamentos reutilizables para el Cálculo Estudio Cuántico. Por ahora usa solo `fullName`; otros campos del perfil quedan disponibles para secciones futuras.
+Cálculo basado en numerología pitagórica. En olas 0–2 solo usa `fullName`; fecha, lugar, hora y RH se capturan en el perfil para motores futuros.
 
 ## Datos de entrada requeridos
 
 | Campo | Requerido | Uso actual |
 |-------|:---------:|------------|
-| `fullName` | ✓ | Secciones 1 y 2 |
-| `birthDate` | — | Secciones futuras |
-| `birthTime` | — | Secciones futuras |
-| Ubicación + coords | — | Secciones futuras |
-| `bloodType` | — | Secciones futuras |
+| `fullName` | ✓ | S1 y S2 |
+| `birthDate` | — | Olas futuras |
+| `birthTime` | — | Olas futuras |
+| Ubicación + coords | — | Olas futuras |
+| `bloodType` | — | Olas futuras |
 
-## Tabla homóloga (A-Z)
+## Tabla homóloga (Letras10)
 
-Ciclo pitagórico 1-9:
+Ciclo 1–9; formato Excel:
 
-| A=1 | B=2 | C=3 | D=4 | E=5 | F=6 | G=7 | H=8 | I=9 |
-| J=1 | K=2 | L=3 | M=4 | N=5 | O=6 | P=7 | Q=8 | R=9 |
-| S=1 | T=2 | U=3 | V=4 | W=5 | X=6 | Y=7 | Z=8 |
+A1 B2 C3 D4 E5 F6 G7 H8 I9 J1 K2 L3 M4 N5 O6 P7 Q8 R9 S1 T2 U3 V4 W5 X6 Y7 Z8
 
-## Homólogos dígitos (0-9)
+| A | B | C | D | E | F | G | H | I |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| J | K | L | M | N | O | P | Q | R |
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| S | T | U | V | W | X | Y | Z |
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 
-**[PENDIENTE — confirmar con negocio]**
+Espacio no suma.
 
-Los dígitos tienen homólogo configurable por tipo de cálculo. La estructura está lista en `pitagorico.homolog.ts`; valores por defecto usan identidad (0→0, 1→1, …) hasta confirmación.
+## Homólogos dígitos (0–9)
 
-## Sección 1 — Homólogo letra-número
+Identidad: `0→0`, `1→1`, … `9→9`. Implementación en `pitagorico.homolog.ts`.
 
-1. Mostrar el nombre completo
-2. Desglosar cada letra/dígito por palabra (separador: espacio)
-3. Mostrar homólogo numérico alineado bajo cada carácter
+## S1 — Homólogo letra-número
 
-## Sección 2 — Estructura de Vibración Atómica
+Grilla horizontal: cada palabra en fila; bajo cada letra/dígito, su homólogo numérico.
 
-Por cada palabra:
+## S2 — Vibración atómica
+
+Por palabra:
 
 - **Letras por palabra:** conteo de caracteres (letras + dígitos)
 - **Suma por palabra:** suma de homólogos de cada carácter
 
-**Suma total:** suma de todas las sumas por palabra
+**Suma total:** suma de todas las sumas por palabra (sin reducir).
 
 ## Algoritmo
 
@@ -74,6 +78,7 @@ interface PitagoricoResult {
 | `JULIO ERNESTO ARIAS BECERRA` | 5, 7, 5, 7 | 22, 33, 21, 34 | 110 |
 
 Verificación manual:
+
 - JULIO: 1+3+3+9+6 = 22
 - ERNESTO: 5+9+5+5+1+2+6 = 33
 - ARIAS: 1+9+9+1+1 = 21
@@ -81,9 +86,9 @@ Verificación manual:
 
 ## UI
 
-- Acordeón con secciones expandibles
-- Tema color: `gold` (ver DESIGN-SYSTEM.md)
-- Sección placeholder "Próximas secciones" para extensibilidad
+- Acordeón S1 / S2
+- Tema color: `gold` (ver `docs/DESIGN.md`)
+- Contenedor: `max-w-5xl`
 
 ## Notas para implementación
 
@@ -92,6 +97,6 @@ Verificación manual:
 - Utils compartidos: `calculations/core/letterHomolog.utils.ts`
 - Tests: `pitagorico.engine.test.ts`
 
-## Secciones futuras
+## Olas futuras (no S1–S2)
 
-[PENDIENTE — se documentarán cuando se proporcione la spec de negocio]
+Núcleo, protones, neutrón, destinos, ciclos y calendario del Excel. Reducción modular como Excel: conservar 10, 11 y 22; 12 → 3. No aplica a S1–S2 (sumas sin reducir en UI).

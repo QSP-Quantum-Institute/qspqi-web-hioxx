@@ -10,8 +10,8 @@ const canonicalProfile: HioxxProfile = {
   country: "CO",
   state: "DC",
   city: "Bogota",
-  latitude: null,
-  longitude: null,
+  latitude: 4.711,
+  longitude: -74.0721,
 };
 
 describe("calculatePitagorico", () => {
@@ -42,5 +42,15 @@ describe("calculatePitagorico", () => {
     });
     expect(result.section2.words).toHaveLength(1);
     expect(result.section2.words[0].letterCount).toBe(5);
+  });
+
+  it("treats digits as identity values", () => {
+    const result = calculatePitagorico({
+      ...canonicalProfile,
+      fullName: "JULIO 7",
+    });
+    const second = result.section1.words.find((w) => w.word === "7");
+    expect(second?.cells.map((c) => c.value)).toEqual([7]);
+    expect(result.section2.words.map((w) => w.letterSum)).toEqual([22, 7]);
   });
 });

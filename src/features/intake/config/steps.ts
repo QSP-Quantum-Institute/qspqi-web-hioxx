@@ -37,14 +37,6 @@ export const INTAKE_STEPS: IntakeStepConfig[] = [
       data.birthDate !== null && !errors.birthDate,
   },
   {
-    id: "birthtime",
-    label: "Hora",
-    description: "Ingresa tu hora de nacimiento",
-    validate: (data) => birthTimeSchema.safeParse(data.birthTime),
-    canProceed: (data, errors) =>
-      data.birthTime !== null && !errors.birthTime,
-  },
-  {
     id: "location",
     label: "Ubicación",
     description: "Selecciona tu lugar de nacimiento",
@@ -53,19 +45,35 @@ export const INTAKE_STEPS: IntakeStepConfig[] = [
         country: data.country,
         state: data.state,
         city: data.city,
+        latitude: data.latitude,
+        longitude: data.longitude,
       }),
     canProceed: (data, errors) =>
       data.country !== null &&
       data.state !== null &&
       data.city !== null &&
+      data.latitude !== null &&
+      data.longitude !== null &&
+      Number.isFinite(data.latitude) &&
+      Number.isFinite(data.longitude) &&
       !errors.country &&
       !errors.state &&
-      !errors.city,
+      !errors.city &&
+      !errors.latitude &&
+      !errors.longitude,
+  },
+  {
+    id: "birthtime",
+    label: "Hora",
+    description: "Ingresa tu hora de nacimiento",
+    validate: (data) => birthTimeSchema.safeParse(data.birthTime),
+    canProceed: (data, errors) =>
+      data.birthTime !== null && !errors.birthTime,
   },
   {
     id: "bloodtype",
-    label: "Tipo de sangre",
-    description: "Selecciona tu tipo de sangre",
+    label: "RH",
+    description: "Selecciona tu RH",
     validate: (data) => {
       const bloodResult = bloodTypeSchema.safeParse(data.bloodType);
       if (!bloodResult.success) return bloodResult;
