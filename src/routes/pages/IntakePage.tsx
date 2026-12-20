@@ -26,20 +26,20 @@ const steps: StepperStep[] = [
     component: BirthDateStep,
   },
   {
-    id: "birthtime",
-    label: "Hora",
-    description: "Ingresa tu hora de nacimiento",
-    component: BirthTimeStep,
-  },
-  {
     id: "location",
     label: "Ubicación",
     description: "Selecciona tu lugar de nacimiento",
     component: LocationStep,
   },
   {
+    id: "birthtime",
+    label: "Hora",
+    description: "Ingresa tu hora de nacimiento",
+    component: BirthTimeStep,
+  },
+  {
     id: "bloodtype",
-    label: "Tipo de sangre",
+    label: "RH",
     description: "Selecciona tu tipo de sangre",
     component: BloodTypeStep,
   },

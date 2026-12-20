@@ -65,7 +65,7 @@ export function BloodTypeStep() {
 
   return (
     <div className="w-full">
-      <StepTitle color="red">¿Cuál es tu tipo de sangre?</StepTitle>
+      <StepTitle color="red">¿Cuál es tu RH?</StepTitle>
 
       <div className="flex flex-col items-center gap-6">
         <div className="w-full max-w-[200px]">

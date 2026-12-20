@@ -19,6 +19,18 @@ function emptyData(): StepperData {
   };
 }
 
+describe("INTAKE_STEPS order", () => {
+  it("asks for location before birth time", () => {
+    expect(INTAKE_STEPS.map((s) => s.id)).toEqual([
+      "name",
+      "birthdate",
+      "location",
+      "birthtime",
+      "bloodtype",
+    ]);
+  });
+});
+
 describe("INTAKE_STEPS location", () => {
   const location = () => INTAKE_STEPS.find((s) => s.id === "location")!;
 
