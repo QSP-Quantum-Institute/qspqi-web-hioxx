@@ -44,7 +44,9 @@ export function LocationStep() {
         .catch((error) => {
           console.error("Geocoding failed:", error);
           setTimeout(() => {
-            setGeocodingError("No se pudo obtener la ubicación exacta");
+            setGeocodingError(
+              "No se pudo ubicar la ciudad. Arrastra el pin o vuelve a elegir la ciudad."
+            );
             setIsGeocoding(false);
           }, 0);
         });
@@ -149,6 +151,11 @@ export function LocationStep() {
                 city={localCity}
                 country={localCountryName || localCountry}
                 state={localStateName || localState}
+                onPositionChange={(lat, lon) => {
+                  updateData("latitude", lat);
+                  updateData("longitude", lon);
+                  setGeocodingError(null);
+                }}
               />
               {data.latitude !== null && data.longitude !== null && (
                 <CoordinatesDisplay

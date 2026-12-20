@@ -28,6 +28,7 @@ interface LocationMapProps {
   city?: string | null;
   country?: string | null;
   state?: string | null;
+  onPositionChange?: (lat: number, lon: number) => void;
 }
 
 function MapUpdater({
@@ -54,6 +55,7 @@ export function LocationMap({
   city,
   country,
   state,
+  onPositionChange,
 }: LocationMapProps) {
   const [isReady, setIsReady] = useState(false);
   const [mapKey, setMapKey] = useState<string>("");
@@ -135,7 +137,20 @@ export function LocationMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <Marker position={[latitude!, longitude!]} />
+        <Marker
+          position={[latitude!, longitude!]}
+          draggable={onPositionChange !== undefined}
+          eventHandlers={
+            onPositionChange
+              ? {
+                  dragend: (event) => {
+                    const latlng = event.target.getLatLng();
+                    onPositionChange(latlng.lat, latlng.lng);
+                  },
+                }
+              : undefined
+          }
+        />
         <MapUpdater latitude={latitude} longitude={longitude} />
       </MapContainer>
     </div>
