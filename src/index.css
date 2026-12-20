@@ -40,6 +40,7 @@
   --color-green-400: #004820;
 
   --color-paper: #f2efe6;
+  --color-plate: #ffffff;
 
   --radius-plate: 1.5rem;
   --radius-control: 0.75rem;
@@ -84,7 +85,7 @@ html {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-gold) 35%, var(--color-paper));
+  background: color-mix(in srgb, var(--color-ink) 18%, var(--color-plate));
   color: var(--color-ink);
 }
 

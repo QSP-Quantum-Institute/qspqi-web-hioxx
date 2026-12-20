@@ -48,7 +48,7 @@ export function CalculationAccordion({
           <div
             key={item.id}
             className={cn(
-              "overflow-hidden rounded-plate border bg-paper",
+              "overflow-hidden rounded-plate border bg-plate",
               borderClass,
               item.disabled && "opacity-50"
             )}
@@ -60,7 +60,7 @@ export function CalculationAccordion({
               className={cn(
                 "flex w-full items-center justify-between px-5 py-4 text-left",
                 "transition-colors duration-200",
-                !item.disabled && "cursor-pointer hover:bg-gold/5",
+                !item.disabled && "cursor-pointer hover:bg-ink/5",
                 item.disabled && "cursor-not-allowed"
               )}
             >

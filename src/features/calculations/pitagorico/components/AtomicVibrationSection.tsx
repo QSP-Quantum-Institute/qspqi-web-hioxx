@@ -19,7 +19,7 @@ export function AtomicVibrationSection({
         <div className="min-w-[320px]">
           <div
             className={cn(
-              "grid gap-px overflow-hidden rounded-plate border",
+              "grid gap-px overflow-hidden rounded-plate border bg-ink/10",
               theme.borderClass
             )}
             style={{
@@ -50,7 +50,7 @@ export function AtomicVibrationSection({
             {words.map((row) => (
               <div
                 key={`count-${row.word}`}
-                className="bg-paper p-3 text-center tabular-nums text-ink md:p-4"
+                className="bg-plate p-3 text-center tabular-nums text-ink md:p-4"
               >
                 {row.letterCount}
               </div>
@@ -68,7 +68,7 @@ export function AtomicVibrationSection({
               <div
                 key={`sum-${row.word}`}
                 className={cn(
-                  "bg-paper p-3 text-center font-medium tabular-nums md:p-4",
+                  "bg-plate p-3 text-center font-medium tabular-nums md:p-4",
                   theme.textAccentClass
                 )}
               >

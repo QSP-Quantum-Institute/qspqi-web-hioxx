@@ -86,7 +86,7 @@ export function StepperContainer({ steps, onComplete }: StepperContainerProps) {
                 className={cn(
                   "cursor-pointer rounded-control border border-ink/10 px-4 py-2",
                   "text-base font-medium text-ink",
-                  "hover:border-gold",
+                  "hover:border-ink/20",
                   "transition-colors duration-200"
                 )}
               >

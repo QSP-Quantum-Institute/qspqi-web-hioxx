@@ -54,7 +54,7 @@ export function SummaryPage() {
           Verifica tu información antes de continuar
         </p>
 
-        <div className="rounded-plate border border-gold/20 bg-paper p-6 md:p-8">
+        <div className="rounded-plate border border-gold/20 bg-plate p-6 md:p-8">
           <SummaryField label="Nombre completo" value={profile.fullName ?? ""} />
           <SummaryField label="Fecha de nacimiento" value={profile.birthDate ?? ""} />
           <SummaryField label="Hora de nacimiento" value={profile.birthTime ?? ""} />
@@ -70,7 +70,7 @@ export function SummaryPage() {
             aria-label="Atrás"
             className={cn(
               "cursor-pointer rounded-control border border-ink/10 px-4 py-2",
-              "text-base font-medium text-ink hover:border-gold",
+              "text-base font-medium text-ink hover:border-ink/20",
               "transition-colors duration-200"
             )}
           >

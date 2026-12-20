@@ -13,7 +13,7 @@ export function CalculationThemeProvider({
   return (
     <div
       data-calculation-theme={theme.id}
-      className={`calculation-theme ${theme.bgSoftClass}`}
+      className="calculation-theme"
     >
       {children}
     </div>

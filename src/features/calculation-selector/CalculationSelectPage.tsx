@@ -35,8 +35,8 @@ export function CalculationSelectPage() {
               type="button"
               onClick={() => handleSelect(mod.type, mod.status)}
               className={cn(
-                "relative cursor-pointer rounded-plate border border-gold/20 bg-paper p-8 text-left",
-                "transition-colors duration-200 hover:border-gold"
+                "relative cursor-pointer rounded-plate border border-gold/20 bg-plate p-8 text-left",
+                "transition-colors duration-200 hover:border-gold/40"
               )}
             >
               <p className="display-font mb-3 text-[1.75rem] leading-none tracking-wide text-ink">
@@ -70,7 +70,7 @@ export function CalculationSelectPage() {
             aria-label="Atrás"
             className={cn(
               "cursor-pointer rounded-control border border-ink/10 px-4 py-2",
-              "text-base font-medium text-ink hover:border-gold",
+              "text-base font-medium text-ink hover:border-ink/20",
               "transition-colors duration-200"
             )}
           >

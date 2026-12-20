@@ -48,7 +48,7 @@ export function ResultsPage() {
             onClick={handleNewCalculation}
             className={cn(
               "cursor-pointer rounded-control border border-ink/10 px-4 py-2",
-              "text-base font-medium text-ink hover:border-gold",
+              "text-base font-medium text-ink hover:border-ink/20",
               "transition-colors duration-200"
             )}
           >
