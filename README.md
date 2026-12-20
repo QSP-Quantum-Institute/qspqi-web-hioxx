@@ -4,7 +4,7 @@ Calculadora HIOXX del QSP Quantum Institute. Solo se muestra dentro del iframe d
 
 ## Despliegue
 
-Merge a `dev` (o `workflow_dispatch`) corre GitHub Actions: `npm test`, `npm run build`, y publica GitHub Pages.
+Merge a `main` corre GitHub Actions: `npm test`, `npm run build`, y publica GitHub Pages. En PRs solo corre test y build.
 
 Sitio: https://qsp-quantum-institute.github.io/qspqi-web-hioxx/
 
