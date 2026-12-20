@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T18:30:00-05:00",
+  "title": "Design System: HIOXX",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "#f2efe6",
+        "tonalRamp": [
+          "#3f3c35",
+          "#5c584e",
+          "#7a7568",
+          "#9a9484",
+          "#bbb4a2",
+          "#d4cfc0",
+          "#f2efe6",
+          "#faf8f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#182038",
+        "tonalRamp": [
+          "#0a0e1a",
+          "#182038",
+          "#2a334d",
+          "#3d4866",
+          "#5c6784",
+          "#8a92a8",
+          "#c4c8d4",
+          "#e8eaef"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Metal Gold",
+        "canonical": "#d4b924",
+        "tonalRamp": [
+          "#5c4a08",
+          "#8a640c",
+          "#b08010",
+          "#d4b924",
+          "#e8c860",
+          "#f0d878",
+          "#f6e8a8",
+          "#fbf6d8"
+        ]
+      },
+      "gold-bronze": {
+        "role": "primary",
+        "displayName": "Bronze",
+        "canonical": "#b08010",
+        "tonalRamp": [
+          "#4a3606",
+          "#6e5009",
+          "#8a640c",
+          "#b08010",
+          "#c9a03a",
+          "#d4b924",
+          "#e8c860",
+          "#f6e8a8"
+        ]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Ink-adjacent Dark",
+        "canonical": "#0a0e1a",
+        "tonalRamp": [
+          "#05070d",
+          "#0a0e1a",
+          "#1a1f2e",
+          "#2a2f3e",
+          "#3a3f4e",
+          "#4a4f5e",
+          "#8a8f9e",
+          "#d4d6dc"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Lockup Red",
+        "canonical": "#e02020",
+        "tonalRamp": [
+          "#5c0c0c",
+          "#8c1212",
+          "#b81818",
+          "#e02020",
+          "#ee7a80",
+          "#f5c2c9",
+          "#f8d8dc",
+          "#fceeef"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Mark Green",
+        "canonical": "#009040",
+        "tonalRamp": [
+          "#003018",
+          "#004820",
+          "#006b30",
+          "#009040",
+          "#3fb06c",
+          "#8ad4a8",
+          "#c5e8d4",
+          "#e6f6ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Bebas short strings: n / 5, Disponible, Cálculo Pitagórico, S1 letters, Suma total. Caps, no wrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "StepTitle and page titles at md (24px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "StepTitle and page titles at base (20px). Name field 18–20px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI copy, helpers, button labels, tabular S1 numbers."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status, geocode, errors, coordinate captions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "color-shift",
+        "value": "200ms",
+        "purpose": "Hover and focus color transitions on buttons, rules, and plates."
+      },
+      {
+        "name": "step-fade",
+        "value": "200ms ease-out",
+        "purpose": "Opacity fade when changing intake steps."
+      }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Capsule gold fill with ink label. Continuar, Reiniciar.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Continuar</button>",
+      "css": ".ds-btn-primary { background: #d4b924; color: #182038; border: 0; border-radius: 999px; padding: 8px 32px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color 200ms; } .ds-btn-primary:hover { background: #b08010; } .ds-btn-primary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-btn-primary:disabled { background: rgba(24, 32, 56, 0.1); color: rgba(24, 32, 56, 0.4); cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline control. Atrás, Editar datos, Volver al resumen.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Atrás</button>",
+      "css": ".ds-btn-secondary { background: #f2efe6; color: #182038; border: 1px solid rgba(24, 32, 56, 0.1); border-radius: 0.75rem; padding: 8px 16px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: border-color 200ms; } .ds-btn-secondary:hover { border-color: #d4b924; } .ds-btn-secondary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "Centered name field. Transparent, 2px bottom rule, gold on focus, red on error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-title\">¿Cuál es tu nombre completo?</span><input class=\"ds-input-underline\" type=\"text\" placeholder=\"Nombre completo\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 24px; width: 100%; } .ds-field-title { font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 600; color: #182038; text-align: center; } .ds-input-underline { width: 100%; padding: 12px 0; border: 0; border-bottom: 2px solid rgba(24, 32, 56, 0.1); background: transparent; color: #182038; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; text-align: center; } .ds-input-underline::placeholder { color: rgba(24, 32, 56, 0.35); } .ds-input-underline:focus { outline: none; border-bottom-color: #d4b924; } .ds-input-underline:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
+    },
+    {
+      "name": "Featured Calculation Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Pitagórico well. Gold hairline, 24px radius, Bebas Disponible.",
+      "html": "<button class=\"ds-plate\" type=\"button\"><p class=\"ds-plate-kicker\">Disponible</p><h3 class=\"ds-plate-title\">Cálculo Pitagórico</h3><p class=\"ds-plate-body\">Numerología pitagórica basada en el nombre</p></button>",
+      "css": ".ds-plate { display: block; width: 100%; text-align: left; background: #f2efe6; color: #182038; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; padding: 32px; cursor: pointer; transition: border-color 200ms; } .ds-plate:hover { border-color: #d4b924; } .ds-plate:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-plate-kicker { margin: 0 0 12px; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; } .ds-plate-title { margin: 0 0 8px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 600; } .ds-plate-body { margin: 0; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; color: rgba(24, 32, 56, 0.7); }"
+    },
+    {
+      "name": "Sticky Intake Footer",
+      "kind": "nav",
+      "refersTo": "footer-sticky",
+      "description": "Paper bar with Bebas n / 5 and named Atrás / Continuar.",
+      "html": "<footer class=\"ds-footer\"><p class=\"ds-progress\">3 / 5</p><div class=\"ds-footer-actions\"><button class=\"ds-btn-secondary\" type=\"button\">Atrás</button><button class=\"ds-btn-primary\" type=\"button\">Continuar</button></div></footer>",
+      "css": ".ds-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f2efe6; border-top: 1px solid rgba(212, 185, 36, 0.2); padding: 12px 24px; } .ds-progress { margin: 0; font-family: Bebas, Impact, sans-serif; font-size: 1.75rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; color: #182038; } .ds-footer-actions { display: flex; align-items: center; gap: 12px; } .ds-btn-primary { background: #d4b924; color: #182038; border: 0; border-radius: 999px; padding: 8px 32px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; } .ds-btn-primary:hover { background: #b08010; } .ds-btn-primary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; } .ds-btn-secondary { background: #f2efe6; color: #182038; border: 1px solid rgba(24, 32, 56, 0.1); border-radius: 0.75rem; padding: 8px 16px; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; } .ds-btn-secondary:hover { border-color: #d4b924; } .ds-btn-secondary:focus-visible { outline: 2px solid #d4b924; outline-offset: 2px; }"
+    },
+    {
+      "name": "Results Accordion Plate",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "S1/S2 result well. Paper, 24px radius, gold hairline, ink title.",
+      "html": "<div class=\"ds-accordion\"><button class=\"ds-accordion-head\" type=\"button\"><span>Homólogo letra-número</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#182038\" stroke-opacity=\"0.5\" stroke-width=\"2\"><path d=\"M6 9l6 6 6-6\"/></svg></button><div class=\"ds-accordion-body\"><p class=\"ds-name\">JULIO ERNESTO ARIAS BECERRA</p></div></div>",
+      "css": ".ds-accordion { overflow: hidden; background: #f2efe6; border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; } .ds-accordion-head { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 16px 20px; background: transparent; border: 0; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #182038; cursor: pointer; } .ds-accordion-head:hover { background: rgba(212, 185, 36, 0.05); } .ds-accordion-head:focus-visible { outline: 2px solid #d4b924; outline-offset: -2px; } .ds-accordion-body { border-top: 1px solid rgba(212, 185, 36, 0.2); padding: 4px 20px 20px; } .ds-name { margin: 16px 0 0; padding: 16px 24px; text-align: center; background: rgba(212, 185, 36, 0.05); border: 1px solid rgba(212, 185, 36, 0.2); border-radius: 1.5rem; font-family: \"Source Sans 3\", ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 0.04em; color: #182038; }"
+    },
+    {
+      "name": "JWT Deny",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Direct URL and failed JWT: full paper field, no copy, no logo.",
+      "html": "<div class=\"ds-deny\" aria-label=\"Acceso denegado\"></div>",
+      "css": ".ds-deny { width: 100%; height: 240px; background: #f2efe6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Paper Instrument",
+    "overview": "HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: cream paper page, navy ink questions, gold used as metal (capsule fill, 1px hairline, focus). It is an Operate surface. The parent portal already carries the color lockup; this app does not.\n\nIdentity lives in layout, radius, type scale, and density — not in a dark shell, not in a 135° wash, not in a second house mark. html, body, and #root fill the iframe height (height: 100%, min-height: 0). Direct visits stay a paper blank. Spanish UI copy.",
+    "keyCharacteristics": [
+      "Paper ground, ink type, gold as metal only",
+      "Source Sans 3 questions at UI size (20px, 24px from md); Bebas for short strings (n / 5, S1/S2 kickers, Disponible)",
+      "Sticky named Atrás / Continuar; progress {currentStep + 1} / {steps.length} in Bebas ink",
+      "No HIOXX logo, no portal lockup inside the iframe",
+      "JWT deny and session hydrate: paper blank, no chrome",
+      "Featured Pitagórico plate; forthcoming types as muted rows",
+      "S1–S2 letter grid is the branded object on results"
+    ],
+    "rules": [
+      {
+        "name": "The Paper Page Rule",
+        "body": "The page is paper. dark is not a fill. Drop every ink-inverted shell.",
+        "section": "colors"
+      },
+      {
+        "name": "The Metal, Not Type Rule",
+        "body": "Gold is a capsule, a hairline, or a focus ring. Never 16px gold text on cream.",
+        "section": "colors"
+      },
+      {
+        "name": "The UI-Size Rule",
+        "body": "Questions are Source Sans 3 at 20–24px, ink, no rainbow color prop. Bebas never wraps a question. Forbidden: Cormorant Garamond, DM Sans, Inter, Plus Jakarta, Outfit, Space Grotesk, Instrument Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-on-Paper Rule",
+        "body": "Nested surfaces stay paper. No bg-white/60 backdrop-blur, no 135° white–gold–blue wash.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep html, body, #root on paper at iframe height 100%.",
+      "Do set questions in Source Sans 3 at 20–24px ink, and progress in Bebas as n / 5.",
+      "Do keep a sticky footer with visible Atrás / Continuar whose aria-label matches the label.",
+      "Do give Pitagórico the featured plate; keep other types as muted Próximamente rows.",
+      "Do reject accented names with the red message and leave the typed value in place.",
+      "Do fold city search so Bogota matches Bogotá D.C., and restore persisted selects after Atrás.",
+      "Do rehydrate phase=results on reload.",
+      "Do leave a direct HIOXX URL as a paper blank."
+    ],
+    "donts": [
+      "Don't treat the discarded dark shell (Wave 1 / pre-paper PR #5 visual) as current.",
+      "Don't invent a HIOXX logo or put the portal lockup inside the iframe.",
+      "Don't use Cormorant, DM Sans, Inter, or 72px rainbow step titles.",
+      "Don't paint linear-gradient(135deg, white, gold, lightBlue) or lightBlue as a page color (lightBlue is not a token here).",
+      "Don't use min-h-screen / 100vh, rounded-md SaaS cards, or glass stacks.",
+      "Don't strip josé maría into JOS MARA.",
+      "Don't preview a fake S1 grid or a real person’s numbers as marketing inside this tool’s type list.",
+      "Don't write gold at 16px on cream."
+    ]
+  }
+}
