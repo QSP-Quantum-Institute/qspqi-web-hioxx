@@ -7,7 +7,8 @@ export type PitagoricoSectionId =
   | "section1"
   | "section2"
   | "espectros"
-  | "destinos";
+  | "destinos"
+  | "pinaculos";
 
 export interface DestinosLookup {
   display: string;
@@ -31,6 +32,21 @@ export interface CiclosResult {
     kept: number;
     display: string;
   };
+}
+
+export interface PinaculoItem {
+  ordinal: 1 | 2 | 3 | 4;
+  value: number;
+  display: string;
+  ageFrom: number;
+  ageTo: number | null;
+  yearFrom: number;
+  yearTo: number | null;
+}
+
+export interface PinaculosResult {
+  keys: { day: number; month: number; year: number };
+  items: PinaculoItem[];
 }
 
 export type EspectrosCounts = [
@@ -60,5 +76,6 @@ export interface PitagoricoResult {
   espectros: EspectrosCounts;
   destinos: DestinosResult;
   ciclos: CiclosResult;
+  pinaculos: PinaculosResult;
   completedSections: PitagoricoSectionId[];
 }
