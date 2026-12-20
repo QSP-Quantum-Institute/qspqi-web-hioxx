@@ -6,6 +6,7 @@ import { CalculationAccordion } from "../../../components/ui/CalculationAccordio
 import { LetterHomologSection } from "./components/LetterHomologSection";
 import { AtomicVibrationSection } from "./components/AtomicVibrationSection";
 import { EspectrosSection } from "./components/EspectrosSection";
+import { DestinosSection } from "./components/DestinosSection";
 import { cn } from "../../../utils/cn";
 
 interface Props {
@@ -52,6 +53,12 @@ export function PitagoricoResultsView({ result, profile }: Props) {
               title: "Espectros",
               defaultOpen: true,
               content: <EspectrosSection result={result} theme={theme} />,
+            },
+            {
+              id: "destinos",
+              title: "Destinos y ciclos",
+              defaultOpen: true,
+              content: <DestinosSection result={result} theme={theme} />,
             },
             {
               id: "section-future",

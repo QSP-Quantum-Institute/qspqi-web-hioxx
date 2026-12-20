@@ -4,12 +4,17 @@ import {
   personalityUnit,
   neutronFromNucleoProtones,
   vowelWeight,
+  reduceDay,
+  reduceMonth,
+  yearFirstReduction,
+  destinosLookup,
+  anIntermediate,
 } from "./pitagorico.engine";
 import type { HioxxProfile } from "../core/types";
 
 const canonicalProfile: HioxxProfile = {
   fullName: "JULIO ERNESTO ARIAS BECERRA",
-  birthDate: "1990-01-01",
+  birthDate: "1965-03-15",
   birthTime: "12:00",
   bloodType: "O+",
   country: "CO",
@@ -94,7 +99,16 @@ describe("calculatePitagorico", () => {
       "section1",
       "section2",
       "espectros",
+      "destinos",
     ]);
+    expect(result.destinos).toEqual({
+      dayReduced: 6,
+      monthReduced: 3,
+      yearFirstReduction: 21,
+      raw: 30,
+      display: "3",
+      kept: 3,
+    });
   });
 
   it("maps JULIO letters correctly in section1", () => {
@@ -147,5 +161,94 @@ describe("calculatePitagorico", () => {
       fullName: "ÁÉ ÍÓÚ",
     });
     expect(result.section2.nucleo).toBe(1 + 5 + 9 + 6 + 3);
+  });
+});
+
+describe("reduceDay (Excel dias AX)", () => {
+  it("keeps 10, 11 and 22 as results; 12 reduces to 3", () => {
+    expect(reduceDay(10)).toBe(1);
+    expect(reduceDay(11)).toBe(11);
+    expect(reduceDay(12)).toBe(3);
+    expect(reduceDay(19)).toBe(10);
+    expect(reduceDay(22)).toBe(22);
+    expect(reduceDay(28)).toBe(10);
+    expect(reduceDay(29)).toBe(11);
+    expect(reduceDay(15)).toBe(6);
+    expect(reduceDay(31)).toBe(4);
+  });
+});
+
+describe("reduceMonth (Excel meses BC)", () => {
+  it("keeps 11; 10→1; 12→3", () => {
+    expect(reduceMonth(3)).toBe(3);
+    expect(reduceMonth(10)).toBe(1);
+    expect(reduceMonth(11)).toBe(11);
+    expect(reduceMonth(12)).toBe(3);
+  });
+});
+
+describe("yearFirstReduction (Excel años BG)", () => {
+  it("sums digits and keeps contiguous 11 and 22", () => {
+    expect(yearFirstReduction(1965)).toBe(21);
+    expect(yearFirstReduction(2011)).toBe(13);
+    expect(yearFirstReduction(2022)).toBe(24);
+    expect(yearFirstReduction(1911)).toBe(21);
+    expect(yearFirstReduction(1922)).toBe(32);
+    expect(yearFirstReduction(1990)).toBe(19);
+    expect(yearFirstReduction(2025)).toBe(9);
+  });
+});
+
+describe("destinosLookup (Excel Destinos BR/BS)", () => {
+  it("displays compounds 10/1, 11/2, 22/4", () => {
+    expect(destinosLookup(10)).toEqual({ display: "10/1", kept: 10 });
+    expect(destinosLookup(11)).toEqual({ display: "11/2", kept: 11 });
+    expect(destinosLookup(22)).toEqual({ display: "22/4", kept: 22 });
+  });
+
+  it("reduces 12 to 3 and 30 to 3; 19 is 1 not 10", () => {
+    expect(destinosLookup(12)).toEqual({ display: "3", kept: 3 });
+    expect(destinosLookup(30)).toEqual({ display: "3", kept: 3 });
+    expect(destinosLookup(19)).toEqual({ display: "1", kept: 1 });
+    expect(destinosLookup(29)).toEqual({ display: "11/2", kept: 11 });
+  });
+});
+
+describe("anIntermediate", () => {
+  it("preserves 11 and 22 in personal/universal cycle intermediates", () => {
+    expect(anIntermediate(11)).toBe(11);
+    expect(anIntermediate(22)).toBe(22);
+    expect(anIntermediate(13)).toBe(4);
+    expect(anIntermediate(24)).toBe(6);
+    expect(anIntermediate(30)).toBe(3);
+  });
+});
+
+describe("ciclos", () => {
+  it("builds personal year from day+month+calc year first reduction", () => {
+    const result = calculatePitagorico(canonicalProfile, {
+      calculationYear: 2025,
+    });
+    expect(result.ciclos.calculationYear).toBe(2025);
+    expect(result.ciclos.personalYear).toEqual({
+      raw: 18,
+      display: "9",
+      kept: 9,
+    });
+    expect(result.ciclos.universalYear).toEqual({
+      firstReduction: 9,
+      kept: 9,
+      display: "9",
+    });
+  });
+
+  it("keeps 22 in the 2022 year first reduction for universal cycle", () => {
+    const result = calculatePitagorico(canonicalProfile, {
+      calculationYear: 2022,
+    });
+    expect(result.ciclos.universalYear.firstReduction).toBe(24);
+    expect(result.ciclos.universalYear.kept).toBe(6);
+    expect(result.ciclos.personalYear.raw).toBe(33);
+    expect(result.ciclos.personalYear.display).toBe("6");
   });
 });
