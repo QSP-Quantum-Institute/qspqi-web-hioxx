@@ -7,11 +7,18 @@ interface AtomicVibrationSectionProps {
   theme: CalculationTheme;
 }
 
+const PERSONALIDAD = [
+  { key: "nucleo" as const, label: "Núcleo", subtitle: "Deseo profundo" },
+  { key: "protones" as const, label: "Protones", subtitle: "Realización" },
+  { key: "neutron" as const, label: "Neutrón", subtitle: "Personalidad" },
+];
+
 export function AtomicVibrationSection({
   result,
   theme,
 }: AtomicVibrationSectionProps) {
-  const { words, totalSum } = result.section2;
+  const { words, totalSum, nucleo, protones, neutron } = result.section2;
+  const personalidad = { nucleo, protones, neutron };
 
   return (
     <div className="space-y-4">
@@ -97,6 +104,31 @@ export function AtomicVibrationSection({
           </div>
         </div>
       </div>
+
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {PERSONALIDAD.map((item) => (
+          <li
+            key={item.key}
+            className={cn(
+              "rounded-plate border bg-plate px-4 py-4 text-center",
+              theme.borderClass
+            )}
+          >
+            <p className="display-font text-[1.75rem] leading-none tracking-wide text-ink">
+              {item.label}
+            </p>
+            <p className="mt-1 text-sm text-ink/60">{item.subtitle}</p>
+            <p
+              className={cn(
+                "mt-3 display-font text-2xl tabular-nums md:text-3xl",
+                theme.textAccentClass
+              )}
+            >
+              {personalidad[item.key]}
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
