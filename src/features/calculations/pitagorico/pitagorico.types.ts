@@ -3,7 +3,35 @@ import type {
   WordVibrationRow,
 } from "../core/letterHomolog.types";
 
-export type PitagoricoSectionId = "section1" | "section2" | "espectros";
+export type PitagoricoSectionId =
+  | "section1"
+  | "section2"
+  | "espectros"
+  | "destinos";
+
+export interface DestinosLookup {
+  display: string;
+  kept: number;
+}
+
+export interface DestinosResult {
+  dayReduced: number;
+  monthReduced: number;
+  yearFirstReduction: number;
+  raw: number;
+  display: string;
+  kept: number;
+}
+
+export interface CiclosResult {
+  calculationYear: number;
+  personalYear: { raw: number; display: string; kept: number };
+  universalYear: {
+    firstReduction: number;
+    kept: number;
+    display: string;
+  };
+}
 
 export type EspectrosCounts = [
   number,
@@ -30,5 +58,7 @@ export interface PitagoricoResult {
     neutron: number;
   };
   espectros: EspectrosCounts;
+  destinos: DestinosResult;
+  ciclos: CiclosResult;
   completedSections: PitagoricoSectionId[];
 }

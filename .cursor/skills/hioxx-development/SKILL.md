@@ -39,7 +39,7 @@ src/features/calculations/{name}/
 
 - Intake stepper: implemented (5 steps)
 - Post-intake flow: summary → calculation select → results
-- Pitagorico: active (Sections 1 and 2 implemented; extensible)
+- Pitagorico: active (S1–S2, Núcleo/Espectros, destinos/ciclos; Excel tables)
 - Other 3 calculations: coming-soon stubs
 
 ## Adding a New Calculation

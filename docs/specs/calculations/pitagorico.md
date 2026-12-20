@@ -1,19 +1,19 @@
 # Cálculo Pitagórico
 
-## Estado: active (S1–S2 + Núcleo / Protones / Neutrón / Espectros)
+## Estado: active (S1–S2 + Núcleo / Protones / Neutrón / Espectros + destinos / ciclos)
 
 ## Descripción
 
-Cálculo basado en numerología pitagórica. Usa solo `fullName`; fecha, lugar, hora y RH se capturan en el perfil para destinos, ciclos y calendario (fuera de esta versión).
+Cálculo basado en numerología pitagórica. `fullName` alimenta S1–S2 y personalidad. `birthDate` alimenta destinos y ciclos (Excel `dias` / `meses` / `años` / `Destinos`). Lugar (mapa Leaflet), hora y RH se capturan y no entran a este motor. Sin mapas Caldeo/Hebreo.
 
 ## Datos de entrada requeridos
 
 | Campo | Requerido | Uso actual |
 |-------|:---------:|------------|
 | `fullName` | ✓ | S1, S2, Núcleo, Protones, Neutrón, Espectros |
-| `birthDate` | — | Destinos / ciclos (fuera) |
+| `birthDate` | ✓ | Destinos / ciclos |
 | `birthTime` | — | Fuera |
-| Ubicación + coords | — | Fuera |
+| Ubicación + coords | — | Captura (mapa); fuera del motor |
 | `bloodType` | — | Fuera |
 
 ## Tabla homóloga (Letras10)
@@ -101,7 +101,60 @@ nucleo = sum of vowel weights over characters in fullName
 protones = totalSum - nucleo
 neutron = personalidad(nucleo, protones)
 espectros[k] = count of homolog value k, k = 1..9
+
+dayR = reduceDay(birth day)      // tabla dias AX
+monthR = reduceMonth(birth month) // tabla meses BC
+yearR = yearFirstReduction(birth year) // años BG
+destinoRaw = dayR + monthR + yearR
+destino = destinosLookup(destinoRaw)   // BR display, BS kept
+
+personalYearRaw = dayR + monthR + yearFirstReduction(calcYear)
+personalYear = destinosLookup(personalYearRaw) with AN keep 11/22
+universalYear = keepMaster(yearFirstReduction(calcYear))
 ```
+
+## Destinos y ciclos (Excel, no Formas)
+
+Fuente: `AJ4` named ranges `dias`, `meses`, `años`, `Destinos`. Conflicto con la nota Formas (base 12 guarda 12): **Excel gana**. Conservar 10, 11, 22; **12 → 3**.
+
+### Día (`VLOOKUP(day, dias, 2)` → AX)
+
+Identidad 1–9. 10→1. **11→11**. **12→3**. 13–18 → 4–9. **19→10**. 20–21 → 2–3. **22→22**. 23–27 → 5–9. **28→10**. **29→11**. 30–31 → 3–4.
+
+Regla: suma de dígitos; si el resultado es 10, 11 o 22 se detiene; 12 no se conserva.
+
+### Mes (`VLOOKUP(month, meses, 2)` → BC)
+
+1–9 identidad. 10→1. **11→11**. **12→3**.
+
+### Año, primera reducción (`VLOOKUP(year, años, 2)` → BG)
+
+Suma de dígitos del año. Si hay **11** o **22** contiguos, entran como compuesto (no 1+1 / 2+2).
+
+| Año | BG |
+|-----|----|
+| 1965 | 21 |
+| 2011 | 13 |
+| 2022 | 24 |
+| 1911 | 21 |
+| 1922 | 32 |
+
+Columnas BH/BI conservan 11 y 22; BJ las reduce. Destinos usa **BG** (primera reducción), no BJ.
+
+### Destinos display (`VLOOKUP(raw, Destinos, 2)` → BR)
+
+Compuestos: `10/1`, `11/2`, `22/4`. 12→3. 19→1 (el 10 compuesto solo aplica al valor 10). 29, 38, … → `11/2`.
+
+Ejemplo: nacimiento **15 / 3 / 1965** → día 6 + mes 3 + año 21 → crudo **30** → BR **3**.
+
+### Ciclos personal / universal
+
+Año de cálculo = año calendario en curso (Excel `Coaching Cuántico!H53`).
+
+- **Ciclo anual personal:** día reducido + mes reducido + BG del año de cálculo → Destinos. Intermedios AN: si el valor es 11 o 22, se conserva (`AJ4!AN37`–`AN39`).
+- **Año universal:** BG del año de cálculo; 11 y 22 se conservan en el intermedio.
+
+Pináculos, desafíos y calendario mensual: fuera.
 
 ## Formato de salida
 
@@ -117,7 +170,20 @@ interface PitagoricoResult {
     neutron: number;
   };
   espectros: number[]; // length 9, counts for 1..9
-  completedSections: ("section1" | "section2" | "espectros")[];
+  destinos: {
+    dayReduced: number;
+    monthReduced: number;
+    yearFirstReduction: number;
+    raw: number;
+    display: string;
+    kept: number;
+  };
+  ciclos: {
+    calculationYear: number;
+    personalYear: { raw: number; display: string; kept: number };
+    universalYear: { firstReduction: number; kept: number; display: string };
+  };
+  completedSections: ("section1" | "section2" | "espectros" | "destinos")[];
 }
 ```
 
@@ -126,6 +192,8 @@ interface PitagoricoResult {
 | Input | Letras/palabra | Sumas/palabra | Total | Núcleo | Protones | Neutrón | Espectros 1–9 |
 |-------|----------------|---------------|-------|--------|----------|---------|---------------|
 | `JULIO ERNESTO ARIAS BECERRA` | 5, 7, 5, 7 | 22, 33, 21, 34 | 110 | 56 | 54 | 64 | 6, 2, 3, 0, 5, 2, 0, 0, 6 |
+
+Destino (misma persona, fecha `1965-03-15`): 6 + 3 + 21 = 30 → display `3`.
 
 Verificación manual:
 
@@ -137,7 +205,8 @@ Verificación manual:
 
 ## UI
 
-- Acordeón S1 / S2 / Espectros; S2 muestra la matriz y Núcleo / Protones / Neutrón
+- Acordeón S1 / S2 / Espectros / Destinos y ciclos; S2 muestra la matriz y Núcleo / Protones / Neutrón
+- Destinos: placas blancas, tipo ink, hairline gold 1px; compuestos `10/1` `11/2` `22/4`
 - Tema: ink type, white plates, gold 1px hairline (ver `docs/DESIGN.md`)
 - Contenedor: `max-w-5xl`
 
@@ -146,8 +215,8 @@ Verificación manual:
 - Engine: `pitagorico.engine.ts`
 - Homólogo: `pitagorico.homolog.ts` (sin Ý; Ý solo en vocales)
 - Utils compartidos: `calculations/core/letterHomolog.utils.ts`
-- Tests: `pitagorico.engine.test.ts`
+- Tests: `pitagorico.engine.test.ts` (tablas día/mes/año + JULIO 110 / 56 / 54 / 64)
 
 ## Fuera de esta versión
 
-Destinos, ciclos, calendario. Reducción modular como Excel: conservar 10, 11 y 22; 12 → 3. No aplica a S1–S2 ni a Núcleo/Protones (sumas sin reducir). Caldeo / Hebreo no se inventan.
+Pináculos, calendario mensual. Caldeo / Hebreo no se inventan. S1–S2 y Núcleo/Protones siguen sin reducir.

@@ -24,13 +24,13 @@ Pasos de captura (UX): nombre → fecha (día/mes/año) → lugar (país/departa
 | Hora | Militar `HH:mm`. |
 | RH | A± B± AB± O± y OTRA (+ texto). |
 
-Fecha, lugar, hora y RH se guardan en el perfil. Pitagórico (S1–S2, Núcleo, Protones, Neutrón, Espectros) usa solo el nombre.
+Fecha, lugar, hora y RH se guardan en el perfil. Pitagórico S1–S2 + Núcleo / Protones / Neutrón / Espectros usa el nombre. Destinos y ciclos personales/universales usan la fecha de nacimiento. El mapa Leaflet es captura, no entra al motor.
 
 ## Tipos
 
 | ID | Estado |
 |----|--------|
-| `pitagorico` | Activo S1–S2 + Núcleo / Protones / Neutrón / Espectros |
+| `pitagorico` | Activo S1–S2 + Núcleo / Protones / Neutrón / Espectros + destinos / ciclos |
 | `estudio-cuantico` | Próximamente |
 | `hebreo` | Próximamente |
 | `caldeo` | Próximamente |
@@ -53,7 +53,19 @@ Espectros: conteo de homólogos 1–9 (ceros visibles).
 
 La captura sigue rechazando acentos; el motor cuenta ÁÉÍÓÚ/Ý si llegaran.
 
-Caso: `JULIO ERNESTO ARIAS BECERRA` → 5/7/5/7, 22/33/21/34, total 110, Núcleo 56, Protones 54, Neutrón 64, Espectros `[6,2,3,0,5,2,0,0,6]`.
+Caso nombre: `JULIO ERNESTO ARIAS BECERRA` → 5/7/5/7, 22/33/21/34, total 110, Núcleo 56, Protones 54, Neutrón 64, Espectros `[6,2,3,0,5,2,0,0,6]`.
+
+## Destinos y ciclos (Excel AJ4, no Formas de Calculo)
+
+Tablas `dias` / `meses`: conservar **10, 11 y 22** como resultado (p. ej. 19→10, 11→11, 22→22); **12 → 3**. El 10 de entrada reduce a 1.
+
+Año, primera reducción (`años` BG): suma de dígitos; si el año contiene 11 o 22 contiguos, se conservan en esa suma. `2011→13`, `2022→24`, `1911→21`, `1922→32`.
+
+**Destino** (sendero de vida): día reducido + mes reducido + primera reducción del año de nacimiento. Ejemplo `15 / 3 / 1965` → 6 + 3 + 21 = **30** → tabla Destinos **3**. La UI muestra compuestos `10/1`, `11/2`, `22/4` (nunca 12).
+
+Ciclos personal y universal del año de cálculo (año calendario en curso): misma suma día+mes+año (personal) o primera reducción del año (universal). Intermedios AN conservan 11 y 22.
+
+No hay mapas Caldeo/Hebreo. Pináculos y calendario mensual quedan fuera.
 
 ## Acceso (iframe)
 
@@ -61,6 +73,4 @@ El portal firma un JWT HS256 de 5 minutos (`iss=qspqi-web-main`, `aud=qspqi-web-
 
 ## Fuera de esta versión
 
-Destinos, ciclos, calendario, impresión, reducción 9/11/12 en UI, motores no pitagóricos (Caldeo/Hebreo/Estudio Cuántico), auth.
-
-Reducción futura (Excel, no UI): conservar 10, 11, 22; 12 → 3.
+Pináculos, calendario mensual, impresión, motores no pitagóricos (Caldeo/Hebreo/Estudio Cuántico), auth. No inventar homólogos Caldeo/Hebreo.

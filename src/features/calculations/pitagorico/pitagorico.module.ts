@@ -6,7 +6,7 @@ import { PitagoricoResultsView } from "./PitagoricoResultsView";
 export const pitagoricoModule: CalculationModule<PitagoricoResult> = {
   type: "pitagorico",
   label: "Cálculo Pitagórico",
-  description: "Numerología pitagórica basada en el nombre",
+  description: "Numerología pitagórica: nombre, destinos y ciclos",
   status: "active",
   calculate: calculatePitagorico,
   ResultsView: PitagoricoResultsView,

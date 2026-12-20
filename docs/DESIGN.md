@@ -247,7 +247,7 @@ Direct URL and failed JWT: a full-height paper `div` with `aria-label="Acceso de
 
 ### Results
 
-Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómica with Núcleo / Protones / Neutrón, Espectros 1–9; a disabled **Próximas secciones** row). S1: name in a white plate with gold/20 hairline, Bebas letters, tabular numbers in control-radius wells. S2: word columns, `Suma total` spanning `grid-column: 1 / -1`, then three white plates for personalidad. Espectros: nine columns, counts 1–9. Footer actions: hairline **Nuevo cálculo**, capsule **Reiniciar**.
+Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómica with Núcleo / Protones / Neutrón, Espectros 1–9, Destinos y ciclos; a disabled **Próximas secciones** row for pináculos / calendario). S1: name in a white plate with gold/20 hairline, Bebas letters, tabular numbers in control-radius wells. S2: word columns, `Suma total` spanning `grid-column: 1 / -1`, then three white plates for personalidad. Espectros: nine columns, counts 1–9. Destinos: white plates, ink type, gold 1px hairline only — Día / Mes / Año (primera reducción), crudo, **Destino** display (`10/1`, `11/2`, `22/4` when those compounds apply), then ciclo anual personal and año universal for the calculation year. No gold body text, no cream fill. Footer actions: hairline **Nuevo cálculo**, capsule **Reiniciar**.
 
 ## Do's and Don'ts
 
@@ -261,6 +261,7 @@ Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómi
 - **Do** fold city search so `Bogota` matches Bogotá D.C., and restore persisted selects after **Atrás**.
 - **Do** rehydrate `phase=results` on reload.
 - **Do** leave a direct HIOXX URL as a paper blank.
+- **Do** keep destinos/ciclos results on white plates with ink figures; gold only as 1px hairline (and **Reiniciar**).
 
 ### Don't:
 

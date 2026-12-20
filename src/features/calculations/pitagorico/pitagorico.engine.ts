@@ -5,9 +5,120 @@ import {
   sumCellValues,
 } from "../core/letterHomolog.utils";
 import { PITAGORICO_HOMOLOG_MAP } from "./pitagorico.homolog";
-import type { EspectrosCounts, PitagoricoResult } from "./pitagorico.types";
+import type {
+  DestinosLookup,
+  EspectrosCounts,
+  PitagoricoResult,
+} from "./pitagorico.types";
 
 export type { PitagoricoResult } from "./pitagorico.types";
+
+export interface PitagoricoOptions {
+  calculationYear?: number;
+}
+
+function digitSum(value: number): number {
+  return String(Math.trunc(Math.abs(value)))
+    .split("")
+    .reduce((acc, digit) => acc + Number(digit), 0);
+}
+
+/** Excel dias/meses: stop on 10, 11, 22; 12 → 3. */
+function reduceDatePart(value: number): number {
+  if (value <= 9) {
+    return value;
+  }
+  if (value === 11 || value === 22) {
+    return value;
+  }
+  if (value === 12) {
+    return 3;
+  }
+  const sum = digitSum(value);
+  if (sum === 10 || sum === 11 || sum === 22) {
+    return sum;
+  }
+  return sum > 9 ? digitSum(sum) : sum;
+}
+
+export function reduceDay(day: number): number {
+  return reduceDatePart(day);
+}
+
+export function reduceMonth(month: number): number {
+  return reduceDatePart(month);
+}
+
+/** Excel años BG: contiguous 11/22 stay as compounds. */
+export function yearFirstReduction(year: number): number {
+  const digits = String(Math.trunc(Math.abs(year))).split("").map(Number);
+  let sum = 0;
+  let index = 0;
+  while (index < digits.length) {
+    const pair = (digits[index] ?? 0) * 10 + (digits[index + 1] ?? -1);
+    if (pair === 11 || pair === 22) {
+      sum += pair;
+      index += 2;
+    } else {
+      sum += digits[index] ?? 0;
+      index += 1;
+    }
+  }
+  return sum;
+}
+
+/** Excel Destinos BR/BS. Compounds only for 10, 11, 22 (and sums that are 11). */
+export function destinosLookup(raw: number): DestinosLookup {
+  const n = Math.trunc(raw);
+  if (n === 10) {
+    return { display: "10/1", kept: 10 };
+  }
+  if (n === 11) {
+    return { display: "11/2", kept: 11 };
+  }
+  if (n === 22) {
+    return { display: "22/4", kept: 22 };
+  }
+
+  let reduced = n > 9 ? digitSum(n) : n;
+  if (reduced === 12) {
+    reduced = 3;
+  }
+  if (reduced === 11) {
+    return { display: "11/2", kept: 11 };
+  }
+  if (reduced === 22) {
+    return { display: "22/4", kept: 22 };
+  }
+  if (reduced === 10) {
+    reduced = 1;
+  }
+  if (reduced > 9) {
+    reduced = digitSum(reduced);
+  }
+  return { display: String(reduced), kept: reduced };
+}
+
+/** AJ4!AN37–AN39: keep 11 and 22; otherwise one digit-sum step. */
+export function anIntermediate(value: number): number {
+  if (value === 11 || value === 22) {
+    return value;
+  }
+  return value > 9 ? digitSum(value) : value;
+}
+
+function parseBirthDateParts(birthDate: string): {
+  year: number;
+  month: number;
+  day: number;
+} {
+  const [yearText, monthText, dayText] = birthDate.split("-");
+  return {
+    year: Number(yearText),
+    month: Number(monthText),
+    day: Number(dayText),
+  };
+}
 
 /** Excel AJ4!L12:Q12 weights for A E I O U Ý. Accented vowels share the unaccented weight. */
 const VOWEL_WEIGHTS: Record<string, number> = {
@@ -84,7 +195,10 @@ export function espectrosFromValues(values: number[]): EspectrosCounts {
   return counts;
 }
 
-export function calculatePitagorico(profile: HioxxProfile): PitagoricoResult {
+export function calculatePitagorico(
+  profile: HioxxProfile,
+  options: PitagoricoOptions = {}
+): PitagoricoResult {
   const fullName = profile.fullName.trim().toUpperCase();
   const words = parseNameWords(fullName);
 
@@ -106,11 +220,52 @@ export function calculatePitagorico(profile: HioxxProfile): PitagoricoResult {
     row.cells.map((cell) => cell.value)
   );
 
+  const { year, month, day } = parseBirthDateParts(profile.birthDate);
+  const dayReduced = reduceDay(day);
+  const monthReduced = reduceMonth(month);
+  const yearReduced = yearFirstReduction(year);
+  const destinoRaw = dayReduced + monthReduced + yearReduced;
+  const destino = destinosLookup(destinoRaw);
+
+  const calculationYear =
+    options.calculationYear ?? new Date().getFullYear();
+  const calcYearFirst = yearFirstReduction(calculationYear);
+  const personalRaw = dayReduced + monthReduced + calcYearFirst;
+  const personalAn = anIntermediate(personalRaw);
+  const personal = destinosLookup(
+    personalAn === 11 || personalAn === 22 ? personalAn : personalRaw
+  );
+  const universalKept = anIntermediate(calcYearFirst);
+  const universal = destinosLookup(
+    universalKept === 11 || universalKept === 22 ? universalKept : calcYearFirst
+  );
+
   return {
     fullName,
     section1: { words: wordBreakdowns },
     section2: { words: vibrationRows, totalSum, nucleo, protones, neutron },
     espectros: espectrosFromValues(homologValues),
-    completedSections: ["section1", "section2", "espectros"],
+    destinos: {
+      dayReduced,
+      monthReduced,
+      yearFirstReduction: yearReduced,
+      raw: destinoRaw,
+      display: destino.display,
+      kept: destino.kept,
+    },
+    ciclos: {
+      calculationYear,
+      personalYear: {
+        raw: personalRaw,
+        display: personal.display,
+        kept: personal.kept,
+      },
+      universalYear: {
+        firstReduction: calcYearFirst,
+        kept: universalKept,
+        display: universal.display,
+      },
+    },
+    completedSections: ["section1", "section2", "espectros", "destinos"],
   };
 }
