@@ -247,7 +247,7 @@ Direct URL and failed JWT: a full-height paper `div` with `aria-label="Acceso de
 
 ### Results
 
-Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómica; a disabled **Próximas secciones** row). S1: name in a white plate with gold/20 hairline, Bebas letters, tabular numbers in control-radius wells. S2: word columns, `Suma total` spanning `grid-column: 1 / -1`. Footer actions: hairline **Nuevo cálculo**, capsule **Reiniciar**.
+Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómica with Núcleo / Protones / Neutrón, Espectros 1–9; a disabled **Próximas secciones** row). S1: name in a white plate with gold/20 hairline, Bebas letters, tabular numbers in control-radius wells. S2: word columns, `Suma total` spanning `grid-column: 1 / -1`, then three white plates for personalidad. Espectros: nine columns, counts 1–9. Footer actions: hairline **Nuevo cálculo**, capsule **Reiniciar**.
 
 ## Do's and Don'ts
 

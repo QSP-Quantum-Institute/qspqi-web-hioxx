@@ -5,6 +5,7 @@ import { CalculationThemeProvider } from "../core/CalculationThemeProvider";
 import { CalculationAccordion } from "../../../components/ui/CalculationAccordion";
 import { LetterHomologSection } from "./components/LetterHomologSection";
 import { AtomicVibrationSection } from "./components/AtomicVibrationSection";
+import { EspectrosSection } from "./components/EspectrosSection";
 import { cn } from "../../../utils/cn";
 
 interface Props {
@@ -45,6 +46,12 @@ export function PitagoricoResultsView({ result, profile }: Props) {
               title: "Estructura de Vibración Atómica",
               defaultOpen: true,
               content: <AtomicVibrationSection result={result} theme={theme} />,
+            },
+            {
+              id: "espectros",
+              title: "Espectros",
+              defaultOpen: true,
+              content: <EspectrosSection result={result} theme={theme} />,
             },
             {
               id: "section-future",

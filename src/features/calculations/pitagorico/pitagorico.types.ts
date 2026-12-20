@@ -3,7 +3,19 @@ import type {
   WordVibrationRow,
 } from "../core/letterHomolog.types";
 
-export type PitagoricoSectionId = "section1" | "section2";
+export type PitagoricoSectionId = "section1" | "section2" | "espectros";
+
+export type EspectrosCounts = [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+];
 
 export interface PitagoricoResult {
   fullName: string;
@@ -13,6 +25,10 @@ export interface PitagoricoResult {
   section2: {
     words: WordVibrationRow[];
     totalSum: number;
+    nucleo: number;
+    protones: number;
+    neutron: number;
   };
+  espectros: EspectrosCounts;
   completedSections: PitagoricoSectionId[];
 }
