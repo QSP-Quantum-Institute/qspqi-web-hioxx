@@ -2,7 +2,7 @@
 name: HIOXX
 description: Quiet paper instrument for QSP Quantum Institute calculations inside the portal iframe
 colors:
-  paper: "#f2efe6"
+  paper: "#ffffff"
   plate: "#ffffff"
   ink: "#182038"
   gold: "#d4b924"
@@ -100,13 +100,13 @@ components:
 
 **Creative North Star: "The Quiet Paper Instrument"**
 
-HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: cream paper page, white plates, navy ink questions, gold used as metal (primary **Continuar**, 1px hairline, focus). Progress `n / 5` is ink, not gold. It is an Operate surface. The parent portal already carries the color lockup; this app does not.
+HIOXX is the calculator inside the QSP portal iframe. It reads as stationery on a daylight desk: white page, white plates, navy ink questions, gold used as metal (primary **Continuar**, 1px hairline, focus). Progress `n / 5` is ink, not gold. It is an Operate surface. The parent portal already carries the color lockup; this app does not.
 
 Identity lives in layout, radius, type scale, and density — not in a dark shell, not in a 135° wash, not in a second house mark. `html`, `body`, and `#root` fill the iframe height (`height: 100%`, `min-height: 0`). Direct visits stay a paper blank. Spanish UI copy.
 
 **Key Characteristics:**
 
-- Paper ground, white plates, ink type; gold only on primary Continuar, 1px hairlines, and focus
+- White page ground, white plates, ink type; gold only on primary Continuar, 1px hairlines, and focus
 - Source Sans 3 questions at UI size (20px, 24px from `md`); Bebas for short strings (`n / 5`, `S1`/`S2` kickers, `Disponible`)
 - Sticky named **Atrás** / **Continuar**; progress `{currentStep + 1} / {steps.length}` in Bebas ink
 - No HIOXX logo, no portal lockup inside the iframe
@@ -125,7 +125,7 @@ Operate invariants (shipped with the paper shell; keep them):
 
 ## Colors
 
-Restrained stationery: neutrals are paper + plate + ink. One metal accent. Red is error (and the lockup bar, unused as a fill). Green exists in the sampled lockup file and is not UI chrome.
+Restrained stationery: neutrals are white page + white plate + ink. One metal accent. Red is error (and the lockup bar, unused as a fill). Green exists in the sampled lockup file and is not UI chrome.
 
 ### Primary
 
@@ -133,7 +133,7 @@ Restrained stationery: neutrals are paper + plate + ink. One metal accent. Red i
 
 ### Neutral
 
-- **Cream Paper** (`paper`): Page, iframe, sticky footer, JWT deny, session hydrate.
+- **White Paper** (`paper`): Page, iframe, sticky footer, JWT deny, session hydrate. `#ffffff`. Not cream, not yellow.
 - **White Plate** (`plate`): Nested reading surfaces — featured well, summary, map frame, results accordion, S1 name well, dropdown. Solid white, not `bg-white/60` glass.
 - **Navy Ink** (`ink`): Body, questions, chrome words, Bebas progress `n / 5`, letter grids, selected-row check. Muted ink at 35–70% for placeholders, helpers, and forthcoming rows.
 - **Ink-adjacent Dark** (`dark`): Token only. Not a page fill.
@@ -145,9 +145,9 @@ Restrained stationery: neutrals are paper + plate + ink. One metal accent. Red i
 
 ### Named Rules
 
-**The Paper Page Rule.** The page is paper. `dark` is not a fill. Drop every ink-inverted shell.
+**The Paper Page Rule.** The page is white (`paper` = `#ffffff`). `dark` is not a fill. Drop every ink-inverted shell. Do not fill the page with cream or yellow.
 
-**The Metal, Not Type Rule.** Gold is a capsule, a 1px hairline, or a focus ring. Never 16px gold text on cream. Never gold/5–20 fills on plates. Progress is ink.
+**The Metal, Not Type Rule.** Gold is a capsule, a 1px hairline, or a focus ring. Never 16px gold text on white. Never gold/5–20 fills on plates. Progress is ink.
 
 ## Typography
 
@@ -182,17 +182,17 @@ Operate density inside the iframe. One capture step at a time, centered in a scr
 
 **Spacing rhythm.** 4-unit base (8 / 12 / 16 / 24 / 32 / 48). Tight inside a cluster (8–12). More space above a heading than below it. Footer padding 12px vertical.
 
-**Favicon.** Paper square. Not a gold mark, not a white Q, not `vite.svg`.
+**Favicon.** White square. Not a gold mark, not a white Q, not `vite.svg`.
 
 ## Elevation & Depth
 
-Flat stationery. Depth is a white plate on cream paper plus a 1px gold hairline at 20%, not shadow and not glass. No `box-shadow` on plates, buttons, or the footer. Dropdowns are white plates with the same hairline, stacked in z-index, not lifted.
+Flat stationery. Depth is a white plate on a white page plus a 1px gold hairline at 20%, not shadow and not glass. No `box-shadow` on plates, buttons, or the footer. Dropdowns are white plates with the same hairline, stacked in z-index, not lifted.
 
 Hover is a color shift (ink/20 on secondary borders, bronze fill on the capsule) with a 200ms color transition. Step changes fade opacity 0.2s. `prefers-reduced-motion` disables smooth scrolling.
 
 ### Named Rules
 
-**The Paper-on-Paper Rule.** The page is paper. Nested surfaces are solid white plates, not gold wash and not `bg-white/60 backdrop-blur`. No 135° white–gold–blue wash.
+**The Paper-on-Paper Rule.** The page is white. Nested surfaces are solid white plates, not gold wash, not cream, and not `bg-white/60 backdrop-blur`. No 135° white–gold–blue wash.
 
 ## Shapes
 
@@ -271,4 +271,4 @@ Accordion plates (S1 Homólogo letra-número, S2 Estructura de Vibración Atómi
 - **Don't** use `min-h-screen` / `100vh`, `rounded-md` SaaS cards, or glass stacks.
 - **Don't** strip `josé maría` into `JOS MARA`.
 - **Don't** preview a fake S1 grid or a real person’s numbers as marketing inside this tool’s type list.
-- **Don't** write gold at 16px on cream, wash plates with gold/5–20, or set progress `n / 5` in gold.
+- **Don't** write gold at 16px on white, wash plates with gold/5–20, fill the page with cream or yellow, or set progress `n / 5` in gold.
