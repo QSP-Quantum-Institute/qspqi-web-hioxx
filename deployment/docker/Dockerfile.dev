@@ -1,0 +1,12 @@
+FROM node:25-alpine
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+COPY .npmrc ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE ${PORT}
