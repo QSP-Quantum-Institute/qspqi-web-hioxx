@@ -97,10 +97,10 @@ export function BloodTypeStep() {
                 "w-full px-0 py-3 text-center text-lg",
                 "bg-transparent border-0 border-b-2",
                 "focus:outline-none transition-all duration-300",
-                "placeholder:text-paper/35 text-paper",
+                "placeholder:text-ink/35 text-ink",
                 errors.bloodTypeOther
                   ? "border-red/50"
-                  : "border-dark-200 focus:border-gold/50"
+                  : "border-ink/10 focus:border-gold"
               )}
             />
           </motion.div>

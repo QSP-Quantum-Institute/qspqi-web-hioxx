@@ -134,7 +134,7 @@ export function LocationStep() {
               animate={{ opacity: 1 }}
               className="mt-4 text-center"
             >
-              <p className="text-sm text-paper/60">Obteniendo ubicación...</p>
+              <p className="text-sm text-ink/60">Obteniendo ubicación...</p>
             </motion.div>
           )}
 
@@ -153,8 +153,8 @@ export function LocationStep() {
           {isLocationComplete ? (
             <ErrorBoundary
               fallback={
-                <div className="w-full h-60 rounded-lg overflow-hidden bg-ink flex items-center justify-center border border-dark-200">
-                  <p className="text-paper/50 text-center px-4">
+                <div className="flex h-60 w-full items-center justify-center overflow-hidden rounded-plate border border-gold/20 bg-paper">
+                  <p className="px-4 text-center text-ink/50">
                     No se pudo cargar el mapa. Por favor, intenta seleccionar la
                     ubicación nuevamente.
                   </p>
@@ -182,8 +182,8 @@ export function LocationStep() {
               )}
             </ErrorBoundary>
           ) : (
-            <div className="w-full h-60 rounded-lg overflow-hidden bg-ink flex items-center justify-center border border-dark-200">
-              <p className="text-paper/50 text-center px-4">
+            <div className="flex h-60 w-full items-center justify-center overflow-hidden rounded-plate border border-gold/20 bg-paper">
+              <p className="px-4 text-center text-ink/50">
                 Selecciona país, estado y ciudad para ver el mapa
               </p>
             </div>

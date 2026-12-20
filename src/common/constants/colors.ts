@@ -1,6 +1,7 @@
 /**
  * Paleta QSP Quantum Institute, muestreada del lockup color
  * (`src/assets/logos/qsp-color.png`). Duplicada a propósito respecto al portal.
+ * Roles: paper = page ground, ink = type, gold = metal. dark is not a page fill.
  */
 export const COLORS = {
   dark: {

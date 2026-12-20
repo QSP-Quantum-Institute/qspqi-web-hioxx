@@ -72,10 +72,10 @@ export function NameStep() {
             "border-b-2",
             "focus:outline-none",
             "transition-all duration-200",
-            "placeholder:text-paper/35",
+            "placeholder:text-ink/35",
             errors.fullName
-              ? "border-red/50 text-paper"
-              : "border-dark-200 text-paper focus:border-gold/50"
+              ? "border-red/50 text-ink"
+              : "border-ink/10 text-ink focus:border-gold"
           )}
         />
       </div>

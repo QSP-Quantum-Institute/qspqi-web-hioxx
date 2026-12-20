@@ -13,12 +13,7 @@ export function StepTitle({ children, className }: StepTitleProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
       className={cn(
-        "text-xl md:text-2xl",
-        "font-medium",
-        "tracking-normal",
-        "text-center",
-        "mb-6",
-        "text-paper",
+        "mb-6 text-center text-xl font-semibold tracking-normal text-ink md:text-2xl",
         className
       )}
     >

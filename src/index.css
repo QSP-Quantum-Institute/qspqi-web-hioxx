@@ -40,6 +40,14 @@
   --color-green-400: #004820;
 
   --color-paper: #f2efe6;
+
+  --radius-plate: 1.5rem;
+  --radius-control: 0.75rem;
+  --radius-cta: 999px;
+
+  color-scheme: light;
+  caret-color: var(--color-ink);
+  accent-color: var(--color-gold);
 }
 
 * {
@@ -56,8 +64,8 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--color-dark);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 #root {
@@ -75,10 +83,32 @@ html {
   }
 }
 
+::selection {
+  background: color-mix(in srgb, var(--color-gold) 35%, var(--color-paper));
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 .display-font {
   font-family: "Bebas", Impact, sans-serif;
   font-weight: 400;
   letter-spacing: 0.04em;
+}
+
+.rounded-plate {
+  border-radius: var(--radius-plate);
+}
+
+.rounded-control {
+  border-radius: var(--radius-control);
+}
+
+.rounded-cta {
+  border-radius: var(--radius-cta);
 }
 
 .tabular-nums {
@@ -86,7 +116,7 @@ html {
 }
 
 select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f2efe6' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23182038' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.5rem center;
   background-size: 1rem;
@@ -99,8 +129,9 @@ select:focus {
 
 .leaflet-container {
   font-family: inherit;
+  border-radius: var(--radius-plate);
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }

@@ -38,19 +38,18 @@ export function ResultsPage() {
   };
 
   return (
-    <div className="h-full min-h-0 overflow-y-auto bg-dark p-4 text-paper">
+    <div className="h-full min-h-0 overflow-y-auto bg-paper p-6 text-ink md:p-12">
       <div className="mx-auto w-full max-w-5xl py-6">
         <ResultsView result={result} profile={profile as HioxxProfile} />
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={handleNewCalculation}
             className={cn(
-              "rounded-md px-4 py-2 text-sm font-medium",
-              "border border-dark-200 text-paper",
-              "hover:border-gold/40 hover:text-gold",
-              "transition-colors duration-200 cursor-pointer"
+              "cursor-pointer rounded-control border border-ink/10 px-4 py-2",
+              "text-base font-medium text-ink hover:border-gold",
+              "transition-colors duration-200"
             )}
           >
             Nuevo cálculo
@@ -59,9 +58,9 @@ export function ResultsPage() {
             type="button"
             onClick={handleRestart}
             className={cn(
-              "rounded-md px-4 py-2 text-sm font-medium",
-              "bg-gold text-dark hover:bg-gold-50",
-              "transition-colors duration-200 cursor-pointer"
+              "cursor-pointer rounded-cta bg-gold px-8 py-2",
+              "text-base font-semibold text-ink hover:bg-gold-300",
+              "transition-colors duration-200"
             )}
           >
             Reiniciar

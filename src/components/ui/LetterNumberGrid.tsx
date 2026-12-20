@@ -14,34 +14,34 @@ export function LetterNumberGrid({
   fullName,
   bgSoftClass = "bg-gold/5",
   borderClass = "border-gold/20",
-  textAccentClass = "text-gold",
+  textAccentClass = "text-ink",
 }: LetterNumberGridProps) {
   return (
     <div className="space-y-6">
       <div
         className={cn(
-          "px-6 py-4 rounded-lg border text-center",
+          "rounded-plate border px-6 py-4 text-center",
           bgSoftClass,
           borderClass
         )}
       >
-        <p className="text-lg md:text-xl text-paper tracking-wide font-medium">
+        <p className="text-lg font-medium tracking-wide text-ink md:text-xl">
           {fullName}
         </p>
       </div>
 
-      <div className="overflow-x-auto pb-2 -mx-2 px-2">
-        <div className="inline-flex flex-col gap-0 min-w-full">
-          <div className="flex flex-wrap gap-x-8 gap-y-6 justify-center">
+      <div className="-mx-2 overflow-x-auto px-2 pb-2">
+        <div className="inline-flex min-w-full flex-col gap-0">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-6">
             {words.map(({ word, cells }) => (
               <div key={word} className="flex flex-col items-center">
-                <div className="flex gap-2 md:gap-3 mb-2">
+                <div className="mb-2 flex gap-2 md:gap-3">
                   {cells.map((cell, idx) => (
                     <div
                       key={`${word}-letter-${idx}`}
-                      className="flex flex-col items-center min-w-[1.5rem] md:min-w-[2rem]"
+                      className="flex min-w-[1.5rem] flex-col items-center md:min-w-[2rem]"
                     >
-                      <span className="display-font text-lg md:text-xl text-paper tracking-wider">
+                      <span className="display-font text-lg tracking-wider text-ink md:text-xl">
                         {cell.character}
                       </span>
                     </div>
@@ -49,18 +49,18 @@ export function LetterNumberGrid({
                 </div>
                 <div
                   className={cn(
-                    "flex gap-2 md:gap-3 px-3 py-2 rounded-md",
+                    "flex gap-2 rounded-control px-3 py-2 md:gap-3",
                     bgSoftClass
                   )}
                 >
                   {cells.map((cell, idx) => (
                     <div
                       key={`${word}-value-${idx}`}
-                      className="flex flex-col items-center min-w-[1.5rem] md:min-w-[2rem]"
+                      className="flex min-w-[1.5rem] flex-col items-center md:min-w-[2rem]"
                     >
                       <span
                         className={cn(
-                          "tabular-nums text-base md:text-lg font-light",
+                          "text-base font-medium tabular-nums md:text-lg",
                           textAccentClass
                         )}
                       >

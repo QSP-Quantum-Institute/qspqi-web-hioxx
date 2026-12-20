@@ -114,7 +114,7 @@ export function IframeAccessGate({ children }: Props) {
   }, []);
 
   if (!granted) {
-    return <div className="h-full min-h-0 bg-dark" aria-label="Acceso denegado" />;
+    return <div className="h-full min-h-0 bg-paper" aria-label="Acceso denegado" />;
   }
 
   return <div className="h-full min-h-0">{children}</div>;

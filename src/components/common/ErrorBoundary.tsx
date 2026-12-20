@@ -48,21 +48,21 @@ export class ErrorBoundary extends Component<
       }
 
       return (
-        <div className="h-full min-h-0 flex items-center justify-center p-4 bg-dark">
-          <div className="max-w-md w-full text-center space-y-6">
+        <div className="flex h-full min-h-0 items-center justify-center bg-paper p-4">
+          <div className="w-full max-w-md space-y-6 text-center">
             <div className="flex justify-center">
-              <AlertTriangle className="w-16 h-16 text-red" />
+              <AlertTriangle className="h-16 w-16 text-red" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-2xl text-paper">Algo salió mal</h2>
-              <p className="text-paper/70">
+              <h2 className="text-2xl font-semibold text-ink">Algo salió mal</h2>
+              <p className="text-ink/70">
                 {this.state.error?.message ||
                   "Ocurrió un error inesperado. Por favor, intenta recargar la página."}
               </p>
             </div>
             <button
               onClick={this.handleReset}
-              className="px-6 py-3 bg-gold/20 text-gold font-light rounded-full hover:bg-gold/30 transition-colors"
+              className="rounded-cta bg-gold px-8 py-2 text-base font-semibold text-ink hover:bg-gold-300"
             >
               Intentar de nuevo
             </button>

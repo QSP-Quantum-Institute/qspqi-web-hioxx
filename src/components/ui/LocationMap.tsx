@@ -107,12 +107,12 @@ export function LocationMap({
   const displayZoom = hasCoordinates ? DETAIL_ZOOM : WORLD_ZOOM;
 
   return (
-    <div className="w-full h-60 rounded-lg overflow-hidden border border-gold/20 bg-ink">
+    <div className="h-60 w-full overflow-hidden rounded-plate border border-gold/20 bg-paper">
       <MapContainer
         center={displayCenter}
         zoom={displayZoom}
         scrollWheelZoom={false}
-        className="w-full h-full rounded-lg"
+        className="h-full w-full rounded-plate"
         style={{ zIndex: 0 }}
       >
         <TileLayer

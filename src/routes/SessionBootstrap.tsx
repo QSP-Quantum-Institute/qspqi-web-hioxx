@@ -49,7 +49,7 @@ export function SessionBootstrap() {
   }, [hydrated, location.pathname, navigate, phase, profile, selectedCalculation]);
 
   if (!hydrated) {
-    return <div className="h-full min-h-0 bg-dark" />;
+    return <div className="h-full min-h-0 bg-paper" />;
   }
 
   return <Outlet />;

@@ -14,19 +14,19 @@ export function CoordinatesDisplay({
   }
 
   return (
-    <div className="mt-2 space-y-2 p-3 bg-ink rounded-lg border border-dark-200">
+    <div className="mt-2 space-y-2 rounded-control border border-gold/20 bg-paper p-3">
       <div className="space-y-1">
-        <p className="text-xs text-paper/50">Latitud</p>
+        <p className="text-xs text-ink/50">Latitud</p>
         <div className="flex flex-col space-y-1">
-          <p className="text-sm text-paper">{latitude.toFixed(6)}°</p>
-          <p className="text-xs text-paper/60">{formatDMS(latitude, true)}</p>
+          <p className="text-sm text-ink">{latitude.toFixed(6)}°</p>
+          <p className="text-xs text-ink/60">{formatDMS(latitude, true)}</p>
         </div>
       </div>
       <div className="space-y-1">
-        <p className="text-xs text-paper/50">Longitud</p>
+        <p className="text-xs text-ink/50">Longitud</p>
         <div className="flex flex-col space-y-1">
-          <p className="text-sm text-paper">{longitude.toFixed(6)}°</p>
-          <p className="text-xs text-paper/60">{formatDMS(longitude, false)}</p>
+          <p className="text-sm text-ink">{longitude.toFixed(6)}°</p>
+          <p className="text-xs text-ink/60">{formatDMS(longitude, false)}</p>
         </div>
       </div>
     </div>

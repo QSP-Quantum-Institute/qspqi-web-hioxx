@@ -62,7 +62,7 @@ export function BirthTimeStep() {
           />
         </div>
 
-        <span className="text-2xl text-paper/50">:</span>
+        <span className="text-2xl text-ink/50">:</span>
 
         <div className="flex-1 max-w-[140px]">
           <Select
